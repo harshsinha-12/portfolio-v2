@@ -8,6 +8,7 @@ import {
 } from "@/lib/githubContributions";
 import { cn } from "@/lib/utils";
 import { LinkPreview } from "@/components/ui/LinkPreview";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { track } from "@/lib/analytics";
 import type { ScalioPRStats } from "@/lib/scalioPullRequests";
 import type { GitHubActivity } from "@/lib/githubActivity";
@@ -342,7 +343,23 @@ export function GitHubGraph({
     <div className={cn("w-full min-w-0 max-w-full", className)} aria-label={`GitHub contributions for ${username}`}>
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <div>
-          <p className="text-xs font-medium text-[var(--color-ink-muted)]">GitHub activity</p>
+          {activity ? (
+            <HoverCard openDelay={80} closeDelay={120}>
+              <HoverCardTrigger asChild>
+                <button
+                  type="button"
+                  className="rounded-sm px-1 -mx-1 text-xs font-medium text-[var(--color-ink-muted)] underline decoration-dotted decoration-[var(--color-gh-3)] underline-offset-[3px] hover:bg-[var(--color-gh-0)] hover:text-[var(--color-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] data-[state=open]:bg-[var(--color-gh-1)] data-[state=open]:text-[var(--color-ink)]"
+                >
+                  GitHub activity
+                </button>
+              </HoverCardTrigger>
+              <HoverCardContent side="top" align="start" sideOffset={10} className="w-[min(22rem,calc(100vw-2rem))] p-3">
+                <ActivityCross activity={activity} />
+              </HoverCardContent>
+            </HoverCard>
+          ) : (
+            <p className="text-xs font-medium text-[var(--color-ink-muted)]">GitHub activity</p>
+          )}
           {!loading && !error && (
             <p
               key={yearSwap}
@@ -540,7 +557,6 @@ export function GitHubGraph({
               <span>More</span>
             </div>
           )}
-          {activity && <ActivityCross activity={activity} />}
           {scalioPRStats && (
             <OSSContributions
               heading="Scalio contributions"
