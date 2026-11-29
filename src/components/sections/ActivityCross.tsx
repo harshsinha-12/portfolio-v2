@@ -16,8 +16,9 @@ export function ActivityCross({ activity }: { activity: GitHubActivity }) {
   const share = activityPercents(activity);
   const { cx, cy, arm } = LAYOUT;
   const place = (percent: number, axis: "n" | "e" | "s" | "w") => {
-    const scaled = Math.round((percent / 100) * arm * 10) / 10;
-    const len = percent <= 0 ? 0 : Math.max(6, scaled);
+    // Ease the radius so a small share still opens a visible wedge between the axes.
+    const scaled = Math.round(Math.pow(percent / 100, 0.72) * arm * 10) / 10;
+    const len = percent <= 0 ? 0 : Math.max(8, scaled);
     if (axis === "n") return { x: cx, y: Math.round((cy - len) * 10) / 10 };
     if (axis === "s") return { x: cx, y: Math.round((cy + len) * 10) / 10 };
     if (axis === "w") return { x: Math.round((cx - len) * 10) / 10, y: cy };
@@ -31,19 +32,19 @@ export function ActivityCross({ activity }: { activity: GitHubActivity }) {
   };
   const percentLabel = (percent: number) => (percent > 0 ? `${percent}%` : "");
   const summary = `Public GitHub activity, ${formatRange(activity.from, activity.to)}: ${share.commits}% commits (${activity.commits}), ${share.pullRequests}% pull requests (${activity.pullRequests}), ${share.codeReview}% code review (${activity.codeReview}), ${share.issues}% issues (${activity.issues}).`;
+  const area = [dots.codeReview, dots.issues, dots.pullRequests, dots.commits]
+    .map((point) => `${point.x},${point.y}`)
+    .join(" ");
 
   return (
-    <figure className="mt-3 border-t border-[var(--color-ink)]/10 pt-3">
+    <figure>
       <figcaption className="mb-1 text-[11px] text-[var(--color-ink-subtle)]">
         Public activity, {formatRange(activity.from, activity.to)}
       </figcaption>
-      <svg viewBox="0 0 400 300" role="img" aria-label={summary} className="mx-auto block h-auto w-full max-w-[420px] font-sans">
+      <svg viewBox="0 0 400 300" role="img" aria-label={summary} className="mx-auto block h-auto w-full font-sans">
         <line x1={cx - arm} y1={cy} x2={cx + arm} y2={cy} stroke="var(--color-gh-2)" strokeWidth="2.5" strokeLinecap="round" />
         <line x1={cx} y1={cy - arm} x2={cx} y2={cy + arm} stroke="var(--color-gh-2)" strokeWidth="2.5" strokeLinecap="round" />
-        <line x1={cx} y1={cy} x2={dots.commits.x} y2={dots.commits.y} stroke="var(--color-gh-4)" strokeWidth="3" strokeLinecap="round" />
-        <line x1={cx} y1={cy} x2={dots.codeReview.x} y2={dots.codeReview.y} stroke="var(--color-gh-4)" strokeWidth="3" strokeLinecap="round" />
-        <line x1={cx} y1={cy} x2={dots.pullRequests.x} y2={dots.pullRequests.y} stroke="var(--color-gh-4)" strokeWidth="3" strokeLinecap="round" />
-        <line x1={cx} y1={cy} x2={dots.issues.x} y2={dots.issues.y} stroke="var(--color-gh-4)" strokeWidth="3" strokeLinecap="round" />
+        <polygon points={area} fill="var(--color-gh-3)" fillOpacity="0.8" stroke="var(--color-gh-4)" strokeWidth="1.75" strokeLinejoin="round" />
         <circle cx={dots.commits.x} cy={dots.commits.y} r="5" fill="var(--color-paper)" stroke="var(--color-gh-4)" strokeWidth="2" />
         <circle cx={dots.codeReview.x} cy={dots.codeReview.y} r="4" fill="var(--color-paper)" stroke="var(--color-gh-4)" strokeWidth="2" />
         <circle cx={dots.pullRequests.x} cy={dots.pullRequests.y} r="4" fill="var(--color-paper)" stroke="var(--color-gh-4)" strokeWidth="2" />
