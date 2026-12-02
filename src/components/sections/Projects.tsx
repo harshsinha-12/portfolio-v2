@@ -300,6 +300,7 @@ function getProject(id: string) {
 }
 
 export function ProjectsSection() {
+  const scout = getProject("scout");
   const kaamKiBaat = getProject("kaam-ki-baat");
   const recoveryOs = getProject("recovery-os");
   const lidarRoomCapture = getProject("lidar-room-capture");
@@ -367,6 +368,7 @@ export function ProjectsSection() {
           <section className="project-storyboard-chapter project-storyboard-chapter--last xl:pl-6">
             <ChapterHeading number="3">Agents &amp; automation</ChapterHeading>
             <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-1">
+              <ProjectStory project={scout} shape="wide" />
               <ProjectStory project={kaamKiBaat} shape="wide" />
               <ProjectStory project={lidarRoomCapture} shape="wide" />
               <ProjectStory project={librarySurvey} shape="wide" />

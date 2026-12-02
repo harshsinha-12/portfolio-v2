@@ -169,6 +169,7 @@ export const stackIconMap: Record<string, IconType> = {
 
 /** Raster/SVG brand marks when no Simple Icon exists (e.g. Pinecone). */
 export const stackImageIconMap: Record<string, string> = {
+  "Wispr Flow": "/assets/wispr-flow.png",
   Pinecone: "/assets/favicons/pinecone.png",
   BullMQ: "/assets/favicons/bullmq.png",
   LangSmith: "/assets/favicons/langsmith.svg",
