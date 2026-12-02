@@ -262,6 +262,21 @@
     "image": "x-social-huesofbanter.webp"
   },
   {
+    "href": "https://scout-cloud.vercel.app",
+    "image": "scout-live.webp",
+    "fallback": "assets/scout.webp"
+  },
+  {
+    "href": "https://github.com/harshsinha-12/scout",
+    "image": "github-scout.webp",
+    "fallback": "assets/scout.webp"
+  },
+  {
+    "href": "https://github.com/harshsinha-12/scout#readme",
+    "image": "github-scout.webp",
+    "fallback": "assets/scout.webp"
+  },
+  {
     "href": "https://x.com/huesofbanter/status/2122036775095013728",
     "image": "x-com-huesofbanter-status-2122036775095013728.webp",
     "fallback": "assets/build-out-loud.webp"

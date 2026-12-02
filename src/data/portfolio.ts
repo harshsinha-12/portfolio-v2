@@ -903,6 +903,12 @@ export const kaamKiBaatPeople: PersonCredit[] = [
   },
 ];
 
+/** Team Scout at Scaler × Wispr Flow: Build for Bharat. */
+export const scoutPeople: PersonCredit[] = [
+  ...kaamKiBaatPeople,
+  { name: "Dhruv" },
+];
+
 export type Achievement = {
   id: string;
   icon: string;
@@ -921,6 +927,20 @@ export type Achievement = {
 
 // Competitions, awards & certifications — ordered by portfolio weight.
 export const achievements: Achievement[] = [
+  {
+    id: "a-build-for-bharat",
+    icon: "/assets/scout-build-for-bharat.webp",
+    photo: "/assets/scout-build-for-bharat.webp",
+    companyIcon: "/assets/wispr-flow.png",
+    event: "Build for Bharat · Scaler × Wispr",
+    position: "Built",
+    highlight:
+      "Voice-first hackathon for small shops. Built Scout with Charan and Dhruv.",
+    project: "https://scout-cloud.vercel.app",
+    github: "https://github.com/harshsinha-12/scout",
+    people: scoutPeople,
+    rotation: 1.1,
+  },
   {
     id: "a-build-out-loud",
     icon: "/assets/build-out-loud.webp",
@@ -1064,6 +1084,30 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "scout",
+    title: "Scout",
+    github: "https://github.com/harshsinha-12/scout",
+    readme: "https://github.com/harshsinha-12/scout#readme",
+    link: "https://scout-cloud.vercel.app",
+    image: "/assets/scout.webp",
+    content:
+      "A voice teammate for the shop down the road, built with Charan and Dhruv for Scaler × Wispr Flow: Build for Bharat. The owner says what they noticed, in Hindi, English, or both. Scout learns the shop, studies the ads and the comments, and hands back a reel where every claim has a source. Say it again and only that part runs.",
+    highlight: "Build for Bharat · Scaler × Wispr Flow · every claim has a source",
+    people: scoutPeople,
+    stack: [
+      { name: "Next.js" },
+      { name: "TypeScript" },
+      { name: "React" },
+      { name: "Fastify" },
+      { name: "Supabase" },
+      { name: "Gemini" },
+      { name: "FFmpeg" },
+      { name: "Vercel" },
+      { name: "Docker" },
+      { name: "Wispr Flow" },
+    ],
+  },
   {
     id: "kaam-ki-baat",
     title: "Kaam Ki Baat",
