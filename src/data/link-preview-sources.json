@@ -280,5 +280,9 @@
     "href": "https://x.com/huesofbanter/status/2122036775095013728",
     "image": "x-com-huesofbanter-status-2122036775095013728.webp",
     "fallback": "assets/build-out-loud.webp"
+  },
+  {
+    "href": "https://youtu.be/_VJEoN7XD5c",
+    "image": "youtube-scout.webp"
   }
 ]
