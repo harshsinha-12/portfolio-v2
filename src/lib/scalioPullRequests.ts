@@ -1,5 +1,9 @@
 /** Private repositories explicitly approved for display on the public portfolio. */
-const SCALIO_REPOSITORIES = ["scalio-app/scalio", "scalio-app/mobile"] as const;
+const SCALIO_REPOSITORIES = [
+  "scalio-app/scalio",
+  "scalio-app/mobile",
+  "scalio-app/scalio-v2",
+] as const;
 
 export type ScalioPRStats = {
   total: number;
