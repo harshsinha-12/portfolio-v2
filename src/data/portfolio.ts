@@ -933,7 +933,7 @@ export const achievements: Achievement[] = [
     photo: "/assets/scout-build-for-bharat.webp",
     companyIcon: "/assets/wispr-flow.png",
     event: "Build for Bharat · Scaler × Wispr",
-    position: "Built",
+    position: "National Finalist",
     highlight:
       "Voice-first hackathon for small shops. Built Scout with Charan and Dhruv.",
     project: "https://scout-cloud.vercel.app",
