@@ -1077,6 +1077,7 @@ export type Project = {
   youtube?: string;
   image?: string;
   status?: string;
+  statusSide?: "left" | "right";
   video?: string;
   content: string;
   stack: ProjectStackItem[];
@@ -1093,9 +1094,11 @@ export const projects: Project[] = [
     link: "https://scout-cloud.vercel.app",
     youtube: "https://youtu.be/_VJEoN7XD5c",
     image: "/assets/scout.webp",
+    status: "National Finalist",
+    statusSide: "right",
     content:
-      "A voice teammate for the shop down the road, built with Charan and Dhruv for Scaler × Wispr Flow: Build for Bharat. The owner says what they noticed, in Hindi, English, or both. Scout learns the shop, studies the ads and the comments, and hands back a reel where every claim has a source. Say it again and only that part runs.",
-    highlight: "National finalist · 1 lakh+ entries nationwide",
+      "A voice teammate for the shop down the road, built with Charan and Dhruv for Scaler × Wispr Flow: Build for Bharat. National finalist out of 1 lakh+ entries nationwide. The owner says what they noticed, in Hindi, English, or both. Scout learns the shop, studies the ads and the comments, and hands back a reel where every claim has a source. Say it again and only that part runs.",
+    highlight: "Build for Bharat · Scaler × Wispr Flow · every claim has a source",
     people: scoutPeople,
     stack: [
       { name: "Next.js" },
