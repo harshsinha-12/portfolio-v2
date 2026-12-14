@@ -32,9 +32,20 @@ const projectCoverSizes =
 
 type PreviewShape = "standard" | "wide";
 
-function ProjectStatusBanner({ label }: { label: string }) {
+function ProjectStatusBanner({
+  label,
+  side = "left",
+}: {
+  label: string;
+  side?: "left" | "right";
+}) {
   return (
-    <p className="pointer-events-none absolute top-2 left-2 z-10 -rotate-2 bg-[var(--color-marker)] px-2 py-1 font-hand text-sm leading-none text-[var(--color-ink)] shadow-[1px_2px_0_var(--color-shadow)]">
+    <p
+      className={cn(
+        "pointer-events-none absolute top-2 z-10 bg-[var(--color-marker)] px-2 py-1 font-hand text-sm leading-none text-[var(--color-ink)] shadow-[1px_2px_0_var(--color-shadow)]",
+        side === "right" ? "right-2 rotate-2" : "left-2 -rotate-2",
+      )}
+    >
       {label}
     </p>
   );
@@ -83,7 +94,9 @@ function ProjectPreview({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={previewImage} alt="" className="h-full w-full object-cover" />
         )}
-        {project.status ? <ProjectStatusBanner label={project.status} /> : null}
+        {project.status ? (
+          <ProjectStatusBanner label={project.status} side={project.statusSide} />
+        ) : null}
       </div>
     );
   }
