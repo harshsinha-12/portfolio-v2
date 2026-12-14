@@ -120,6 +120,7 @@ export function getAgentProfile() {
       stack: project.stack.map((item) => item.name),
       github: project.github,
       live: project.link,
+      youtube: project.youtube,
       people: project.people,
     })),
     achievements: achievements.map((item) => ({
@@ -128,6 +129,7 @@ export function getAgentProfile() {
       highlight: item.highlight,
       article: item.article,
       project: item.project,
+      youtube: item.youtube,
       github: item.github,
       people: item.people,
     })),
@@ -246,6 +248,7 @@ export function buildLlmsFullTxt(): string {
       const links = [
         project.link ? `[Live](${project.link})` : null,
         project.github ? `[GitHub](${project.github})` : null,
+        project.youtube ? `[Video](${project.youtube})` : null,
       ]
         .filter(Boolean)
         .join(" · ");
