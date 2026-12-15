@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { LinkPreview } from "@/components/ui/LinkPreview";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { track } from "@/lib/analytics";
-import type { ScalioPRStats } from "@/lib/scalioPullRequests";
+import { scalioContributionSummary, type ScalioPRStats } from "@/lib/scalioPullRequests";
 import type { GitHubActivity } from "@/lib/githubActivity";
 import { OSSContributions, type OSSContribution } from "@/components/sections/OSSContributions";
 import { ActivityCross } from "@/components/sections/ActivityCross";
@@ -567,7 +567,7 @@ export function GitHubGraph({
                 kind: "PR" as const,
                 logo: "/assets/scalio.webp",
               }))}
-              summary={`${scalioPRStats.total} PRs authored · ${scalioPRStats.merged} merged · ${scalioPRStats.open} open`}
+              summary={scalioContributionSummary(scalioPRStats)}
             />
           )}
           <OSSContributions
