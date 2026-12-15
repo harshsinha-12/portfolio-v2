@@ -7,14 +7,42 @@ const SCALIO_REPOSITORIES = [
 
 export type ScalioPRStats = {
   total: number;
-  merged: number;
-  open: number;
+  merged?: number;
+  open?: number;
   repositories: { repository: string; count: number }[];
 };
 
+/**
+ * Authored pull requests recovered 2026-12-15 from GitHub notification mail,
+ * after scalio-app stopped being readable. scalio-v2 counts deploys this
+ * account initiated. scalio counts the distinct pull requests that account
+ * pushed, including #280. Merged and open totals were not recoverable.
+ */
+export const scalioPRSnapshot: ScalioPRStats = {
+  total: 55,
+  repositories: [
+    { repository: "scalio-app/scalio-v2", count: 45 },
+    { repository: "scalio-app/scalio", count: 10 },
+  ],
+};
+
+const SCALIO_PR_OWNER = "harshsinha-12";
+
+function recordedScalioPRs(username: string): ScalioPRStats | null {
+  if (username !== SCALIO_PR_OWNER) return null;
+  return scalioPRSnapshot;
+}
+
+export function scalioContributionSummary(stats: ScalioPRStats): string {
+  const authored = `${stats.total} PRs authored`;
+  if (!Number.isSafeInteger(stats.merged) || !Number.isSafeInteger(stats.open)) return authored;
+  return `${authored} · ${stats.merged} merged · ${stats.open} open`;
+}
+
 export async function fetchScalioPRStats(username: string): Promise<ScalioPRStats | null> {
+  const recorded = recordedScalioPRs(username);
   const token = process.env.SCALIO_GITHUB_TOKEN;
-  if (!token) return null;
+  if (!token) return recorded;
 
   async function count(repository: string, filter: string): Promise<number> {
     const q = ["is:pr", `author:${username}`, `repo:${repository}`, filter]
@@ -65,7 +93,8 @@ export async function fetchScalioPRStats(username: string): Promise<ScalioPRStat
         .map(({ repository, total: count }) => ({ repository, count })),
     };
   } catch {
-    // Do not publish partial or potentially inaccurate private-repo counts.
-    return null;
+    // A failed read must not publish a partial live count. The recorded
+    // snapshot is the authored total recovered after organization access ended.
+    return recorded;
   }
 }
