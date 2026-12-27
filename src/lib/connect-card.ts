@@ -122,8 +122,8 @@ export function connectCardSvg(): string {
       const dash = 22;
       return `
         <rect x="${center - dash / 2}" y="${legendTop}" width="${dash}" height="4" rx="2" fill="${accent}"/>
-        <text x="${center}" y="${legendTop + 40}" text-anchor="middle" fill="${ink}" font-family="CardSans" font-size="16" font-weight="600">${destination.label}</text>
-        <text x="${center}" y="${legendTop + 64}" text-anchor="middle" fill="${inkMuted}" font-family="CardSans" font-size="13">${destination.hint}</text>
+        <text x="${center}" y="${legendTop + 40}" text-anchor="middle" fill="${ink}" font-family="CardSans" font-size="14" font-weight="600">${destination.label}</text>
+        <text x="${center}" y="${legendTop + 64}" text-anchor="middle" fill="${inkMuted}" font-family="CardSans" font-size="12">${destination.hint}</text>
       `;
     })
     .join("");
@@ -138,7 +138,7 @@ export function connectCardSvg(): string {
 
   cachedSvg = `<svg id="connect-card" xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-labelledby="connect-card-title connect-card-desc">
   <title id="connect-card-title">Harsh Sinha QR card</title>
-  <desc id="connect-card-desc">One QR code for ${connectUrl}. Scanning opens a page with Harsh Sinha's website, LinkedIn, Twitter, and GitHub.</desc>
+  <desc id="connect-card-desc">One QR code for ${connectUrl}. Scanning opens a page with Harsh Sinha's website, LinkedIn, Twitter, Instagram, and GitHub.</desc>
   <defs>
     <radialGradient id="connect-mat" cx="50%" cy="42%" r="78%">
       <stop offset="0%" stop-color="${mat}"/>
@@ -170,7 +170,7 @@ export function connectCardSvg(): string {
     <text x="${textX}" y="272" fill="${ink}" font-family="CardSans" font-size="68" font-weight="600" letter-spacing="-1.4">Harsh Sinha</text>
     <text x="${textX + 2}" y="336" fill="${accent}" font-family="CardHand" font-size="44" transform="rotate(-2.2 ${textX + 2} 336)">scan once.</text>
     <path d="M${textX} 358 C ${textX + 90} 348, ${textX + 180} 368, ${textX + 260} 352" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
-    <text x="${textX}" y="412" fill="${inkMuted}" font-family="CardSans" font-size="20">Website, LinkedIn, Twitter, or GitHub</text>
+    <text x="${textX}" y="412" fill="${inkMuted}" font-family="CardSans" font-size="18">Website, LinkedIn, Twitter, Instagram, or GitHub</text>
     <g transform="rotate(8 868 214)">
       <circle cx="868" cy="214" r="46" fill="${paper}" stroke="${accent}" stroke-width="2.25" stroke-dasharray="3 3.5"/>
       <text x="868" y="228" text-anchor="middle" fill="${accent}" font-family="CardHand" font-size="36">HS</text>
