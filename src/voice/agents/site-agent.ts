@@ -7,10 +7,11 @@ export const SITE_AGENT = {
   name: "site-concierge",
   realtimeModel: "gpt-realtime-2.1",
   textModel: "gpt-4.1",
-  ttsModel: "gpt-4o-mini-tts",
+  ttsModel: "gpt-realtime-2.1-mini",
   transcribeModel: "gpt-4o-mini-transcribe",
   voice: "marin",
-  speechFormat: "mp3",
+  speechSampleRate: 24000,
+  speechMimeType: "audio/wav",
   clientSecretTtlSeconds: 600,
 } as const;
 
@@ -101,17 +102,44 @@ export function buildChatCompletionConfig(
   };
 }
 
-export function buildSpeechConfig(input: string): OpenAIRequestConfig {
+export function buildSpeechSessionUpdate() {
   return {
-    path: OPENAI_PATHS.speech,
-    init: {
-      method: "POST",
-      body: JSON.stringify({
-        model: SITE_AGENT.ttsModel,
-        voice: SITE_AGENT.voice,
-        input,
-        response_format: SITE_AGENT.speechFormat,
-      }),
+    type: "session.update" as const,
+    session: {
+      type: "realtime" as const,
+      output_modalities: ["audio"] as const,
+      instructions:
+        "You are a text-to-speech reader. Speak only the requested words, exactly as written. Do not greet, explain, paraphrase, or add anything.",
+      tools: [],
+      audio: {
+        input: {
+          turn_detection: null,
+        },
+        output: {
+          format: {
+            type: "audio/pcm" as const,
+            rate: SITE_AGENT.speechSampleRate,
+          },
+          voice: SITE_AGENT.voice,
+        },
+      },
+    },
+  };
+}
+
+export function buildSpeechResponseCreate(text: string) {
+  return {
+    type: "response.create" as const,
+    response: {
+      // Empty input keeps this a one-shot reading with no conversation context.
+      input: [],
+      output_modalities: ["audio"] as const,
+      audio: {
+        output: {
+          voice: SITE_AGENT.voice,
+        },
+      },
+      instructions: `Say exactly the following, and nothing else:\n${text}`,
     },
   };
 }

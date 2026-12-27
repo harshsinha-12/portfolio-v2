@@ -85,7 +85,7 @@ Without it the control still renders but Talk/Send stay disabled.
 
 The live mic is an OpenAI Realtime session over WebRTC. Speech uses the peer connection's media tracks. Transcripts, tool calls, and page context use a data channel named `oai-events`. The browser exchanges SDP with `https://api.openai.com/v1/realtime/calls` using the client secret from `POST /api/voice/session`.
 
-Typed questions while the mic is off skip Realtime. They go through `POST /api/voice/turn` (Chat Completions) and can be read aloud with `POST /api/voice/speak`. Both paths share the same tools in `src/voice/tools/`.
+Typed questions while the mic is off skip the live conversation. They go through `POST /api/voice/turn` (Chat Completions) and can be read aloud with `POST /api/voice/speak`. Speak opens a short server-side Realtime session with `gpt-realtime-2.1-mini`, asks it to read the reply verbatim, collects 24 kHz PCM, and returns WAV. Both paths share the same tools in `src/voice/tools/`.
 
 ```mermaid
 sequenceDiagram
