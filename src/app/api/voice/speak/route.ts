@@ -2,9 +2,11 @@ import { NextResponse } from "next/server";
 import { speakText } from "@/voice/functions/speak-text";
 import { isVoiceConfigured } from "@/voice/functions/openai";
 import { clientKeyFromRequest, rateLimit } from "@/voice/functions/rate-limit";
+import { SITE_AGENT } from "@/voice/agents/site-agent";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export async function POST(request: Request) {
   if (!isVoiceConfigured()) {
@@ -37,7 +39,7 @@ export async function POST(request: Request) {
     const audio = await speakText(text);
     return new NextResponse(audio, {
       headers: {
-        "Content-Type": "audio/mpeg",
+        "Content-Type": SITE_AGENT.speechMimeType,
         "Cache-Control": "private, no-store",
       },
     });
