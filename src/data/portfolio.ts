@@ -649,7 +649,7 @@ export const experiences: Experience[] = [
               {
                 type: "text",
                 value:
-                  "I fucked up the first AI Content Calendar pretty badly. It was a pile of one-shot jobs, and I had not thought about scaling. Rebuilt it into strategies that can run up to 35 days, with copy and static media prepared on a rolling 7-day window across the backend, web, and the iOS and Android apps. Scalio serves 600K+ people, 20K+ of them paying.",
+                  "I fucked up the first AI Content Calendar pretty badly. It was a pile of one-shot jobs, and I had not thought about scaling. Rebuilt it into strategies that can run up to 35 days, with copy and static media prepared on a rolling 7-day window across the backend, web, and the iOS and Android apps. Scalio served 1.1M users, 35K of them paying.",
               },
             ],
           },
