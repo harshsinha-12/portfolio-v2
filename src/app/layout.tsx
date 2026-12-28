@@ -94,11 +94,6 @@ const personJsonLd = {
   name: "Harsh Sinha",
   jobTitle: siteConfig.role,
   description: siteConfig.description,
-  worksFor: {
-    "@type": "Organization",
-    name: "Scalio",
-    url: "https://scalio.app/",
-  },
   alumniOf: [
     {
       "@type": "CollegeOrUniversity",

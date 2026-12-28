@@ -7,11 +7,11 @@ export const siteConfig = {
   name: "Harsh Sinha",
   title: "Harsh Sinha | AI Engineer",
   description:
-    "Working @ Scalio on AI video generation and agents · Prev Founder's Office & AI Engineer @ Multibagg AI · IIT Patna '27.",
+    "AI engineer open to AI, forward-deployed, and founding engineer roles from Jan 2027 · Prev @ Scalio & Multibagg AI · IIT Patna '27.",
   url: "https://www.harshsinha.dev",
   githubUsername: "harshsinha-12",
-  role: "Working on AI, video generation, and agents at Scalio",
-  tagline: "Working @ Scalio on AI video generation and agents · Prev @ Multibagg AI · National Finalist IFF-FinTech Olympiad’24 · IIT Patna'27",
+  role: "AI Engineer",
+  tagline: "Open to AI, forward-deployed & founding engineer roles from Jan 2027 · Prev @ Scalio & Multibagg AI · National Finalist IFF-FinTech Olympiad’24 · IIT Patna'27",
 };
 
 /** GitHub contribution graph — tweak months, labels, and sizing here. */
@@ -130,25 +130,28 @@ export type IntroBullet = {
   segments: IntroSegment[];
 };
 
-const currentWorkSegments: IntroSegment[] = [
-  { type: "text", value: "Working @ " },
-  {
-    type: "link",
-    label: "Scalio",
-    href: "https://scalio.app/",
-    previewTitle: "Scalio",
-    previewDescription:
-      "AI marketing tools for businesses, including Reels, posts, and product photoshoots.",
-  },
-  { type: "text", value: " on " },
-  { type: "hand", value: "AI video generation and agents" },
-];
+const openRolesSegment: IntroSegment = {
+  type: "hand",
+  value: "AI, forward-deployed & founding engineer roles",
+};
+
+const scalioSegment: IntroSegment = {
+  type: "link",
+  label: "Scalio",
+  href: "https://scalio.app/",
+  previewTitle: "Scalio",
+  previewDescription:
+    "AI marketing tools for businesses, including Reels, posts, and product photoshoots.",
+};
 
 export const profileTaglineSegments: IntroSegment[] = [
-  ...currentWorkSegments,
+  { type: "text", value: "Open to " },
+  openRolesSegment,
+  { type: "text", value: " from Jan 2027 · Prev @ " },
+  scalioSegment,
   {
     type: "text",
-    value: " · Prev @ Multibagg AI · National Finalist IFF-FinTech Olympiad’24 · IIT Patna'27",
+    value: " & Multibagg AI · National Finalist IFF-FinTech Olympiad’24 · IIT Patna'27",
   },
 ];
 
@@ -156,12 +159,13 @@ export const introBullets: IntroBullet[] = [
   {
     id: "intro-1",
     segments: [
-      ...currentWorkSegments.map((segment) =>
-        segment.type === "link" && segment.label === "Scalio"
-          ? { ...segment, image: "/assets/scalio.webp" }
-          : segment,
-      ),
-      { type: "text", value: ". Previously, I was " },
+      { type: "text", value: "I'm open to " },
+      openRolesSegment,
+      { type: "text", value: " from Jan 2027. Previously, I was a " },
+      { type: "hand", value: "Developer" },
+      { type: "text", value: " at " },
+      { ...scalioSegment, image: "/assets/scalio.webp" },
+      { type: "text", value: " and " },
       { type: "hand", value: "Founder's Office & AI Engineer" },
       { type: "text", value: " at " },
       {
@@ -628,7 +632,7 @@ export const experiences: Experience[] = [
     positions: [
       {
         title: "Developer",
-        duration: "Oct 2026 - Present",
+        duration: "Oct 2026 - Dec 2026",
         stack: [
           { name: "TypeScript" },
           { name: "React" },
@@ -645,7 +649,7 @@ export const experiences: Experience[] = [
               {
                 type: "text",
                 value:
-                  "I fucked up the first AI Content Calendar pretty badly. It was a pile of one-shot jobs, and I had not thought about scaling. Rebuilt it into strategies that can run up to 35 days, with copy and static media prepared on a rolling 7-day window across the backend, web, and the iOS and Android apps. Scalio serves 600K+ people, 20K+ of them paying.",
+                  "I fucked up the first AI Content Calendar pretty badly. It was a pile of one-shot jobs, and I had not thought about scaling. Rebuilt it into strategies that can run up to 35 days, with copy and static media prepared on a rolling 7-day window across the backend, web, and the iOS and Android apps. Scalio served 1.1M users, 35K of them paying.",
               },
             ],
           },
@@ -654,7 +658,7 @@ export const experiences: Experience[] = [
               {
                 type: "text",
                 value:
-                  "Calendar and Autopilot prepare the next seven days on Inngest, with job priority in the scheduler and the plan stored in PostgreSQL through Drizzle. Deferred work, including Generate Now, can be picked back up without regenerating assets that already finished.",
+                  "Calendar and Autopilot prepared the next seven days on Inngest, with job priority in the scheduler and the plan stored in PostgreSQL through Drizzle. Deferred work, including Generate Now, could be picked back up without regenerating assets that already finished.",
               },
             ],
           },
@@ -699,7 +703,7 @@ export const experiences: Experience[] = [
               {
                 type: "text",
                 value:
-                  "On Maya, tested provider fallbacks across Google, Kie, and fal.ai, checked that an interrupted job can resume without a second charge, and started multilingual evaluation fixtures. Mastra is going in on the agent side. Checks ran through Vitest, physical iOS and Android builds, ngrok, Grafana/Loki, and read-only SQL.",
+                  "On Maya, tested provider fallbacks across Google, Kie, and fal.ai, checked that an interrupted job can resume without a second charge, and started multilingual evaluation fixtures. Mastra was going in on the agent side. Checks ran through Vitest, physical iOS and Android builds, ngrok, Grafana/Loki, and read-only SQL.",
               },
             ],
           },

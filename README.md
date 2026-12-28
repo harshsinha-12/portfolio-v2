@@ -154,10 +154,8 @@ flowchart TD
 
 ## Scalio pull request statistics
 
-The GitHub activity card shows OSS-style, unlinked rows with the existing Scalio logo (`/assets/scalio.webp`) and authored PR counts for **only** `scalio-app/scalio`, `scalio-app/mobile`, and `scalio-app/scalio-v2`, plus total/merged/open counts. Those repositories are explicitly allowlisted in `src/lib/scalioPullRequests.ts` to avoid accidentally disclosing new private repository names. PRs in personal repositories and other organizations are excluded. The original public OSS list stays unchanged.
+The GitHub activity card lists Scalio as past work (Oct 2026 – Dec 2026) with the authored PR counts recorded in `src/lib/scalioPullRequests.ts`. Rows are unlinked, and nothing is fetched at runtime, so no Scalio token is needed.
 
-Set `SCALIO_GITHUB_TOKEN` in the **server-side** deployment environment (for example Vercel Project Settings -> Environment Variables), then redeploy. The credential must be authorized for every allowlisted repository. Outside collaborators may need a classic GitHub PAT with the broad `repo` scope, subject to organization approval; that scope is **not read-only**, so obtain permission and prefer a more restricted approved GitHub App when possible. Never prefix the variable with `NEXT_PUBLIC_` or commit it to Git.
+The activity split on the same card reads `GITHUB_TOKEN` (server-side only). Without it, the card shows the dated snapshot in `src/lib/githubActivity.ts`.
 
-The server queries GitHub Search API for authored, merged, and open PR counts **per allowlisted repository** and caches responses for 1 hour. The browser receives only repository names, numeric counts, and the logo path, never private PR titles, links, or contents. Rows intentionally have **no hyperlinks**. If the token is absent, any query fails, or the results are incomplete, the Scalio section is hidden rather than displaying partial numbers.
-
-**Important:** Publishing private repository names and PR counts discloses company activity. Confirm Scalio permits this before deploying the UI, even though the private PR links and titles remain hidden.
+**Important:** Publishing private repository names and PR counts discloses company activity. Confirm Scalio permits this; the private PR links and titles stay hidden.

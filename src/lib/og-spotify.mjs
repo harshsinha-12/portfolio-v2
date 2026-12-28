@@ -30,7 +30,7 @@ const SPOTIFY = "#ffffff";
 
 const NAME = "Harsh Sinha";
 const TAGLINE =
-  "Working @ Scalio on AI video generation and agents · Prev @ Multibagg AI · National Finalist IFF-FinTech Olympiad’24 · IIT Patna'27";
+  "Open to AI, forward-deployed & founding engineer roles from Jan 2027 · Prev @ Scalio & Multibagg AI · National Finalist IFF-FinTech Olympiad’24 · IIT Patna'27";
 
 const socials = [
   {

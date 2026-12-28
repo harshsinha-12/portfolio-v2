@@ -3,8 +3,8 @@ import { getProjectLink } from "@/voice/functions/site-catalog";
 import type { SiteAction, VoicePreview } from "@/voice/types";
 
 export const sectionBlurbs: Record<string, string> = {
-  profile: "Who Harsh is, his work on AI, video generation, and agents at Scalio, and how to reach him.",
-  experience: "Developer at Scalio in Bengaluru, Oct 2026 – Present; previously Founder's Office & AI Engineer at Multibagg AI, plus IIT Patna.",
+  profile: "Who Harsh is, the roles he is open to from Jan 2027, and how to reach him.",
+  experience: "Previously Developer at Scalio in Bengaluru, Oct 2026 – Dec 2026, and Founder's Office & AI Engineer at Multibagg AI, plus IIT Patna.",
   projects: "Tourist, DevSweep, RecoveryOS, Room FloorPlan, and more.",
   "tech-stack": "The workshop map — product, data, agents, and delivery.",
   hackathons: "Olympiads, hackathons, and certifications on the clothesline.",
