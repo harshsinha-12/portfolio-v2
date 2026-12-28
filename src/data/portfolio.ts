@@ -389,13 +389,14 @@ export const projectStickers: CutoutSticker[] = [
     height: 768,
     tooltip: "coffee is what keeps me awake",
     rotate: -9,
-    top: "-2rem",
-    right: "max(-11.2rem, calc(-50vw + 50% + 58rem))",
+    top: "-2.25rem",
+    // Sits just after the section title at every width.
+    left: "18rem",
     displayWidth: "6rem",
     zIndex: 2,
     mobile: {
       top: "-0.5rem",
-      right: "9rem",
+      left: "15rem",
       displayWidth: "3rem",
     },
   },
@@ -431,7 +432,7 @@ export const projectStickers: CutoutSticker[] = [
     zIndex: 6,
     mobile: {
       bottom: "-5.35rem",
-      right: "8.4rem",
+      right: "3rem",
       displayWidth: "2.4rem",
     },
   },
@@ -535,76 +536,172 @@ export const techStack: ProjectStackItem[] = [
   { name: "Zod" },
 ];
 
-export type TechWorkshopGroup = {
-  title: string;
-  description: string;
-  items: ProjectStackItem[];
+/** "Tech I build with": the four-step agent pipeline, left to right. */
+export type TechStepItem = {
+  name: string;
+  /** A technique rather than a product, drawn with a dot instead of a logo. */
+  technique?: boolean;
 };
 
-/** Each tool appears once in the workshop map, grouped by the job it does. */
-export const techWorkshopMap = {
-  product: {
-    title: "Product",
-    description: "what users see and interact with",
+export type TechStep = {
+  title: string;
+  items: TechStepItem[];
+  note: string;
+};
+
+export const techPipeline: TechStep[] = [
+  {
+    title: "Orchestrate",
+    items: [{ name: "OpenAI" }, { name: "Mastra" }, { name: "LangGraph" }, { name: "LangChain" }],
+    note: "Multi-agent research on Ask Iris, 500K+ queries.",
+  },
+  {
+    title: "Retrieve",
     items: [
-      { name: "Next.js" }, { name: "React" }, { name: "Expo" }, { name: "TypeScript" },
-      { name: "JavaScript" }, { name: "Vue.js" }, { name: "Tailwind CSS" },
+      { name: "Qdrant" },
+      { name: "Pinecone" },
+      { name: "Hybrid search", technique: true },
+      { name: "Re-ranking", technique: true },
     ],
+    note: "100K+ documents, with page-level citations.",
   },
-  api: {
-    title: "APIs",
-    description: "the contracts and gateways",
-    items: [{ name: "RESTful APIs" }],
-  },
-  data: {
-    title: "Data",
-    description: "store, shape and access",
+  {
+    title: "Evaluate",
     items: [
-      { name: "Node.js" }, { name: "SQL" }, { name: "Express.js" },
-      { name: "PostgreSQL" }, { name: "Drizzle" }, { name: "Fastify" }, { name: "MongoDB" },
-      { name: "Prisma" },
+      { name: "LangSmith" },
+      { name: "LLM as judge", technique: true },
+      { name: "Citation checks", technique: true },
+      { name: "Latency tracking", technique: true },
     ],
+    note: "Test sets and failure analysis before trust.",
   },
-  automation: {
-    title: "Automation",
-    description: "work that keeps moving after the click",
+  {
+    title: "Run",
     items: [
-      { name: "Cron jobs" }, { name: "Inngest" }, { name: "BullMQ" }, { name: "Redis" },
-      { name: "Caching" }, { name: "Background processing" },
-      { name: "Event-driven architecture" },
+      { name: "Inngest" },
+      { name: "BullMQ" },
+      { name: "Redis" },
+      { name: "Resumable jobs", technique: true },
     ],
+    note: "Jobs that resume without redoing finished work.",
   },
-  delivery: {
-    title: "Delivery",
-    description: "reach users and ship reliably",
-    items: [
-      { name: "AWS SES" }, { name: "WhatsApp Business API" },
-      { name: "Realtime alerting" }, { name: "Transactional email" },
+];
+
+export const techShelves = [
+  {
+    title: "Ship the product",
+    items: ["TypeScript", "Python", "React", "Next.js", "Expo", "Node.js", "Fastify", "Tailwind CSS"],
+  },
+  {
+    title: "Keep it running",
+    items: ["PostgreSQL", "Drizzle", "Prisma", "Docker", "Azure", "Grafana", "Zod", "Vitest"],
+  },
+];
+
+export const techDrawer = [
+  "Swift", "JavaScript", "Vue.js", "Express", "MongoDB", "C++", "PyTorch", "TensorFlow",
+  "scikit-learn", "Keras", "Pandas", "NumPy", "Reinforcement learning", "FFmpeg", "Razorpay",
+  "AWS SES", "WhatsApp API", "Jest", "Git",
+];
+
+/**
+ * Vouch's release state. To go live, change "preview" to "live" on the
+ * `vouch` line below. Only do that once real AI is actually running.
+ * Add store URLs to `vouchApps` when the apps are published.
+ */
+const vouchStages = {
+  preview: {
+    badge: "early preview",
+    note: undefined as string | undefined,
+    cta: "Open the preview",
+    status: "Early preview",
+    tileTag: "early preview",
+    tileLink: "Preview",
+    highlight: "Early preview",
+    about: " It is an early preview.",
+  },
+  live: {
+    badge: undefined,
+    note: undefined,
+    cta: "Open Vouch",
+    status: undefined,
+    tileTag: undefined,
+    tileLink: "Live",
+    highlight: "Job referrals built on proof",
+    about: "",
+  },
+};
+
+export const vouch = vouchStages["preview"];
+
+const vouchUrl = "https://www.usevouch.io/";
+
+export const vouchApps: ShopApps = {
+  coming: "iOS and Android apps coming",
+  appStore: undefined,
+  googlePlay: undefined,
+};
+
+export const vouchAppsLine =
+  vouchApps.appStore || vouchApps.googlePlay ? "" : ` ${vouchApps.coming}.`;
+
+/**
+ * Things Harsh makes to sell. The first one is the flagship. Two show as equal
+ * windows; with three or four the flagship keeps the full window and the rest
+ * sit on a shelf under it.
+ */
+export type ShopScreen = { src: string; alt: string };
+
+/** Store links render only once they have a URL. Until one does, `coming` shows. */
+export type ShopApps = { coming: string; appStore?: string; googlePlay?: string };
+
+export type ShopProduct = {
+  id: string;
+  name: string;
+  badge?: string;
+  tagline: [string, string?];
+  pitch: string[];
+  link: { label: string; href: string };
+  apps?: ShopApps;
+  /** Optional small print under the button. */
+  note?: string;
+  cover: ShopScreen & { width: number; height: number };
+  /** Phone screens for the flagship window. Without them it shows the cover. */
+  phones?: { wide: [ShopScreen, ShopScreen]; narrow: [ShopScreen, ShopScreen] };
+};
+
+export const shopProducts: ShopProduct[] = [
+  {
+    id: "vouch",
+    name: "Vouch",
+    badge: vouch.badge,
+    tagline: ["Job referrals", "built on proof."],
+    pitch: [
+      "Paste a job link.",
+      "See who could refer you, and why.",
+      "You edit the ask, then send it.",
     ],
+    link: { label: vouch.cta, href: vouchUrl },
+    apps: vouchApps,
+    note: vouch.note,
+    cover: {
+      src: "/assets/vouch-landing.webp",
+      alt: "Vouch landing page: Get referred by someone who means it",
+      width: 1600,
+      height: 956,
+    },
+    phones: {
+      wide: [
+        { src: "/assets/vouch-phone-matches.webp", alt: "Vouch screen listing who to ask for a referral" },
+        { src: "/assets/vouch-phone-vouch.webp", alt: "Vouch screen where a referrer puts their name to someone's work" },
+      ],
+      narrow: [
+        { src: "/assets/vouch-phone-landing.webp", alt: "Vouch landing page on a phone" },
+        { src: "/assets/vouch-phone-vouch.webp", alt: "Vouch screen where a referrer puts their name to someone's work" },
+      ],
+    },
   },
-  aiMl: {
-    title: "AI / ML bench",
-    description: "models, agents, data and retrieval",
-    items: [
-      { name: "Python" }, { name: "OpenAI" }, { name: "Mastra" }, { name: "LangChain" },
-      { name: "LangGraph" }, { name: "LangSmith" }, { name: "Agentic Systems" },
-      { name: "Reinforcement learning" }, { name: "TensorFlow" }, { name: "PyTorch" },
-      { name: "scikit-learn" }, { name: "Keras" }, { name: "Pandas" },
-      { name: "NumPy" }, { name: "Pinecone" }, { name: "Qdrant" },
-    ],
-  },
-  tools: {
-    title: "Other tools",
-    description: "the things that help me test, observe and ship",
-    items: [
-      { name: "Zod" }, { name: "Docker" }, { name: "Authentication and 2FA" },
-      { name: "Jest" }, { name: "Vitest" }, { name: "Git" },
-      { name: "GitHub" }, { name: "C++" }, { name: "OOP" },
-      { name: "Azure" }, { name: "Grafana" }, { name: "Razorpay" },
-      { name: "FFmpeg" }, { name: "Swift" },
-    ],
-  },
-} satisfies Record<string, TechWorkshopGroup>;
+];
 
 export type Position = {
   title: string;
@@ -1087,6 +1184,27 @@ export type Project = {
   stack: ProjectStackItem[];
   highlight?: string;
   people?: PersonCredit[];
+  /** Short copy for the pinned board. `content` stays the full description. */
+  card: ProjectCard;
+};
+
+export type ProjectCard = {
+  title?: string;
+  blurb: string;
+  mobileBlurb?: string;
+  /** Handwritten line under a pinned tile. */
+  tag?: string;
+  mobileTag?: string;
+  /** Right-hand column of a board row. */
+  meta?: string;
+  liveLabel?: string;
+  /** CSS object-position, for screenshots that need a particular crop. */
+  imagePosition?: string;
+  /** Proof lines for the featured project, and their one-line small-screen form. */
+  facts?: string[];
+  mobileFact?: string;
+  /** A second repo that shares this row (its own project entry keeps its ID). */
+  companion?: { id: string; linkLabel: string };
 };
 
 export const projects: Project[] = [
@@ -1100,6 +1218,13 @@ export const projects: Project[] = [
     image: "/assets/scout.webp",
     status: "National Finalist",
     statusSide: "right",
+    card: {
+      blurb: "A voice teammate for the shop down the road. Say what you noticed, get a reel where every claim has a source.",
+      tag: "National finalist",
+      facts: ["1 lakh+ entries nationwide", "Build for Bharat · Scaler × Wispr Flow"],
+      mobileFact: "1 lakh+ entries · Build for Bharat",
+      meta: "Gemini · Fastify · FFmpeg",
+    },
     content:
       "A voice teammate for the shop down the road, built with Charan and Dhruv for Scaler × Wispr Flow: Build for Bharat. National finalist out of 1 lakh+ entries nationwide. The owner says what they noticed, in Hindi, English, or both. Scout learns the shop, studies the ads and the comments, and hands back a reel where every claim has a source. Say it again and only that part runs.",
     highlight: "Build for Bharat · Scaler × Wispr Flow · every claim has a source",
@@ -1118,12 +1243,42 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "vouch",
+    title: "Vouch",
+    link: vouchUrl,
+    image: "/assets/vouch-landing.webp",
+    status: vouch.status,
+    card: {
+      blurb: "Job referrals built on proof. Show the work, then ask.",
+      tag: vouch.tileTag,
+      liveLabel: vouch.tileLink,
+    },
+    content:
+      "Job referrals built on proof. Build a profile from your work, paste a job link, see who could refer you and why, edit the ask, and send it yourself." +
+      vouch.about +
+      vouchAppsLine,
+    highlight: vouch.highlight,
+    stack: [
+      { name: "Next.js" },
+      { name: "TypeScript" },
+      { name: "Prisma" },
+      { name: "PostgreSQL" },
+      { name: "Inngest" },
+      { name: "Expo" },
+    ],
+  },
+  {
     id: "kaam-ki-baat",
     title: "Kaam Ki Baat",
     github: "https://github.com/harshsinha-12/kaam-ki-baat",
     readme: "https://github.com/harshsinha-12/kaam-ki-baat#readme",
     link: "https://kaam-ki-baat-xi.vercel.app",
     image: "/assets/kaam-ki-baat.webp",
+    card: {
+      blurb: "Ask what the meeting decided. It answers with the exact line.",
+      tag: "Build Out Loud, with Charan",
+      mobileTag: "Build Out Loud",
+    },
     content:
       "A voice teammate for engineering teams, built with Charan at Build Out Loud in Bengaluru. Glance left for what the meeting decided, face forward to ask the lead, glance right for the exact line. Answers cite their source, and nothing is saved until it is read back.",
     highlight: "Build Out Loud · Wispr × Bolna · proposed is not decided",
@@ -1144,6 +1299,11 @@ export const projects: Project[] = [
     link: "https://web-sigma-orpin-64.vercel.app",
     image: "/assets/tourist.webp",
     status: "Work in progress",
+    card: {
+      blurb: "Your codebase as a village you can watch. Cloud agent in progress.",
+      tag: "work in progress",
+      mobileTag: "in progress",
+    },
     content:
       "Imagine Clash of Clans for your codebase: every file is a village building, and you can watch builders work on it. I'm building a cloud agent to fix issues and open PRs, with six layers of memory and a reinforcement learning loop planned to make its decisions more accurate and cost-efficient.",
     highlight:
@@ -1173,6 +1333,11 @@ export const projects: Project[] = [
     github: "https://github.com/harshsinha-12/dev-sweep",
     readme: "https://github.com/harshsinha-12/dev-sweep#readme",
     image: "/assets/devsweep.webp",
+    card: {
+      blurb: "Clears rebuildable dev junk on macOS. Trash only.",
+      mobileBlurb: "Clears dev junk on macOS",
+      meta: "SwiftUI",
+    },
     content:
       "A native macOS utility that finds regeneratable developer files: node_modules, build caches, DerivedData, explains why each folder was detected, and moves only the items you approve to Trash.",
     highlight: "Native SwiftUI · Trash-only cleanup, never rm -rf",
@@ -1188,6 +1353,12 @@ export const projects: Project[] = [
     github: "https://github.com/harshsinha-12/roomplan",
     readme: "https://github.com/harshsinha-12/roomplan#readme",
     image: "/assets/room-floorplan.webp",
+    card: {
+      blurb: "iPhone LiDAR floor plans with damage evidence.",
+      mobileBlurb: "Floor plans with damage proof",
+      tag: "Room AI take-home",
+      imagePosition: "50% 24%",
+    },
     content:
       "Imagine assessing a house for an insurance claim: every wall and patch of damage needs measuring. This local pipeline uses iPhone LiDAR to map the floor area and room geometry, then computer vision and LLMs to find and classify damage, producing a measured floor plan with evidence for an estimate.",
     highlight:
@@ -1208,6 +1379,12 @@ export const projects: Project[] = [
     github: "https://github.com/harshsinha-12/library-estimate",
     readme: "https://github.com/harshsinha-12/library-estimate#readme",
     image: "/assets/library-survey.webp",
+    card: {
+      blurb: "LiDAR walk-through to a replacement-cost report.",
+      mobileBlurb: "LiDAR walk to a cost report",
+      tag: "replacement-cost survey",
+      mobileTag: "cost survey",
+    },
     content:
       "An iPhone LiDAR app uses a live AI guide to walk a surveyor through the library's floor plan, damage, shelves, and other objects. Computer vision counts books from their spines; ISBN, barcode, and title evidence help identify editions; web searches draft local prices. After sealing, two models independently review the same evidence, and Jev suggests recapture or human review under fixed rules. An offline reinforcement-learning loop is designed to improve that routing, while a signed report estimates the whole library's replacement cost.",
     highlight:
@@ -1225,25 +1402,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "recovery-os",
-    title: "RecoveryOS",
-    github: "https://github.com/harshsinha-12/rzpy-agent",
-    readme: "https://github.com/harshsinha-12/rzpy-agent#readme",
-    link: "https://rzpy-agent-web.vercel.app",
-    image: "/assets/recoveryos.webp",
-    content:
-      "An explainable revenue-recovery system for Razorpay merchants: AI proposes one bounded action, deterministic policy guards execution, and durable workflows follow failed payments to auditable outcomes.",
-    highlight: "Razorpay AI Buildathon · verified Test Mode recovery flow",
-    stack: [
-      { name: "Next.js" },
-      { name: "Fastify" },
-      { name: "Redis" },
-      { name: "PostgreSQL" },
-      { name: "OpenAI" },
-      { name: "Razorpay" },
-    ],
-  },
-  {
     id: "llm-trading-arena-frontend",
     title: "LLM Trading Arena",
     github: "https://github.com/harshsinha-12/-the-llm-trading-arena-frontend",
@@ -1251,6 +1409,12 @@ export const projects: Project[] = [
       "https://github.com/harshsinha-12/-the-llm-trading-arena-frontend#readme",
     link: "https://the-llm-trading-arena-frontend.vercel.app",
     image: "/assets/llm-trading-arena.webp",
+    card: {
+      blurb: "LLMs paper-trade the Nifty 50, with replay.",
+      mobileBlurb: "LLMs paper-trade the Nifty 50",
+      meta: "app + engine",
+      companion: { id: "llm-trading-arena-engine", linkLabel: "Engine" },
+    },
     content:
       "An experiment where LLMs paper-trade Nifty 50 stocks using market news, including each story's sentiment and importance, custom technical indicators, quantitative analysis, and portfolio strategies. The read-only dashboard lets you follow their trades, rankings, and portfolio performance, with reproducible Redis-backed replay.",
     highlight: "Frontend · Nifty 50 paper-trading arena",
@@ -1263,33 +1427,18 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "vritta-ai",
-    title: "Vritta AI",
-    github: "https://github.com/harshsinha-12/Vritta",
-    readme: "https://github.com/harshsinha-12/Vritta#readme",
-    image: "/assets/vritta.webp",
-    link: "https://vritta-one.vercel.app/",
-    content:
-      "A financial-news platform for following topics and regions on demand. It fetches news, filings, and disclosures, ranks their importance, and connects related items to structured, traceable events with source context and materiality. Its current focus is Indian equities, helping researchers move from a headline to the evidence behind it.",
-    highlight: "Ranked financial news · traceable events · Indian equities first",
-    stack: [
-      { name: "Next.js" },
-      { name: "TypeScript" },
-      { name: "Redis" },
-      { name: "Vitest" },
-      { name: "BullMQ" },
-      { name: "Pinecone" },
-      { name: "Azure" },
-      { name: "PostgreSQL" },
-    ],
-  },
-  {
     id: "instagram-creative-intelligence",
     title: "Instagram Creative Intelligence",
     github: "https://github.com/harshsinha-12/instagram-analysis",
     readme: "https://github.com/harshsinha-12/instagram-analysis#readme",
     link: "https://instagram-analysis-red.vercel.app",
     image: "/assets/instagram-analysis.webp",
+    card: {
+      title: "Creative Intelligence",
+      blurb: "Public Instagram posts into a strategy report.",
+      mobileBlurb: "Instagram posts to strategy",
+      meta: "OpenAI · FFmpeg",
+    },
     content:
       "A multi-agent analysis pipeline that ranks public Instagram posts, extracts video and audio evidence, and turns measurable creative patterns into an adaptable strategy report.",
     highlight: "Evidence-first analysis · reports, transcripts and frame sampling",
@@ -1308,6 +1457,9 @@ export const projects: Project[] = [
     readme:
       "https://github.com/harshsinha-12/the-llm-trading-arena-backend#readme",
     image: "/assets/llm-trading-arena-engine.webp",
+    card: {
+      blurb: "The engine behind the LLM Trading Arena.",
+    },
     content:
       "A TypeScript paper-trading engine for LLMs on the Nifty 50, with technical features, portfolio-aware risk context, Redis state and reproducible execution rules.",
     highlight: "Backend · quantitative features and auditable simulation",
@@ -1326,6 +1478,11 @@ export const projects: Project[] = [
     readme: "https://github.com/harshsinha-12/go-rabbit#readme",
     link: "https://go-rabbit-sable.vercel.app",
     image: "/assets/go-rabbit.webp",
+    card: {
+      blurb: "Go issue to validated patch to draft PR.",
+      mobileBlurb: "Go issue to draft PR",
+      meta: "OpenAI · GitHub",
+    },
     content:
       "An agentic contributor assistant that scopes Go issues, scans repositories, generates and validates focused patches, and prepares draft pull requests behind explicit safety gates.",
     highlight: "Issue → validated patch → draft PR",
@@ -1338,6 +1495,21 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+/** Which project goes where on the pinned board. */
+export const projectBoard = {
+  featured: "scout",
+  /** Three across on wide screens. */
+  pinned: ["vouch", "tourist", "kaam-ki-baat"],
+  /** Two wider tiles under them. */
+  large: ["library-survey", "lidar-room-capture"],
+  listed: [
+    "llm-trading-arena-frontend",
+    "go-rabbit",
+    "instagram-creative-intelligence",
+    "devsweep",
+  ],
+};
 
 export const navSections = [
   { id: "profile", label: "About" },

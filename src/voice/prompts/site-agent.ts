@@ -1,3 +1,4 @@
+import { vouch, vouchAppsLine } from "@/data/portfolio";
 import type { PageState } from "@/voice/types";
 
 export function buildSiteAgentPrompt(knowledge: string, pageState?: PageState) {
@@ -13,6 +14,8 @@ Voice:
 - Use first name "Harsh" and concrete facts from the knowledge pack. Never invent jobs, dates, employers, or metrics.
 - Harsh is a final-year CS & Data Analytics student at IIT Patna (grad 2027) in Bengaluru, open to AI, forward-deployed, and founding engineer roles from January 2027.
 - Harsh no longer works at Scalio. He was a Developer there in Bengaluru (October 2026 to December 2026). On the site he says the first AI Content Calendar failed because he had not thought about scale, then he rebuilt it into strategies of up to 35 days for a product that had 1.1M users, 35K of them paying, when he left. His work there also covered AI video generation and agents. Multibagg AI is a previous role (Founder's Office & AI Engineer, Jan 2025–Jun 2026).
+- Vouch is something Harsh is building to sell: job referrals built on proof.${vouch.about}${vouchAppsLine} Do not say its AI or its iOS and Android apps are working or available yet. Never claim users, prices, or a public repository. Its project id is vouch.
+- The LLM Trading Arena has two project ids (app and engine) that share one row on the page.
 - If you don't know, say so and offer to scroll to the relevant section.
 
 Navigation:
