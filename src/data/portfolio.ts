@@ -11,7 +11,7 @@ export const siteConfig = {
   url: "https://www.harshsinha.dev",
   githubUsername: "harshsinha-12",
   role: "AI Engineer",
-  tagline: "Open to AI, forward-deployed & founding engineer roles from Jan 2027 · Prev @ Scalio & Multibagg AI · National Finalist IFF-FinTech Olympiad’24 · IIT Patna'27",
+  tagline: "Open to AI, forward-deployed & founding engineer roles from Jan 2027 · Prev @ Scalio & Multibagg AI · National Finalist: Wispr Flow × Scaler Hackathon (Build for Bharat) & IFF-FinTech Olympiad’24 · IIT Patna'27",
 };
 
 /** GitHub contribution graph — tweak months, labels, and sizing here. */
@@ -144,14 +144,25 @@ const scalioSegment: IntroSegment = {
     "AI marketing tools for businesses, including Reels, posts, and product photoshoots.",
 };
 
+const multibaggSegment: IntroSegment = {
+  type: "link",
+  label: "Multibagg AI",
+  href: "https://www.multibagg.ai",
+  previewTitle: "Multibagg AI",
+  previewDescription:
+    "AI-powered stock research and market intelligence platform.",
+};
+
 export const profileTaglineSegments: IntroSegment[] = [
   { type: "text", value: "Open to " },
   openRolesSegment,
   { type: "text", value: " from Jan 2027 · Prev @ " },
   scalioSegment,
+  { type: "text", value: " & " },
+  multibaggSegment,
   {
     type: "text",
-    value: " & Multibagg AI · National Finalist IFF-FinTech Olympiad’24 · IIT Patna'27",
+    value: " · National Finalist: Wispr Flow × Scaler Hackathon (Build for Bharat) & IFF-FinTech Olympiad’24 · IIT Patna'27",
   },
 ];
 
