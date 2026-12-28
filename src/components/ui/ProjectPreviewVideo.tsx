@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { track } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 import { VOICE_PLAY_DEMO_EVENT } from "@/voice/functions/events";
 
 type ProjectPreviewVideoProps = {
@@ -11,6 +12,8 @@ type ProjectPreviewVideoProps = {
   title: string;
   projectId: string;
   sizes: string;
+  /** Overrides the default frame (aspect ratio, border, radius). */
+  className?: string;
 };
 
 function useProjectPreviewVideo(projectId: string, projectName: string) {
@@ -120,6 +123,7 @@ export function ProjectPreviewVideo({
   title,
   projectId,
   sizes,
+  className,
 }: ProjectPreviewVideoProps) {
   const {
     containerRef,
@@ -135,9 +139,11 @@ export function ProjectPreviewVideo({
   return (
     <div
       ref={containerRef}
-      className={`relative mb-1.5 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-md)] border-2 border-[var(--color-sticker-outline)] bg-[var(--color-paper-muted)]${
-        canHover ? "" : " cursor-pointer"
-      }`}
+      className={cn(
+        "relative mb-1.5 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-md)] border-2 border-[var(--color-sticker-outline)] bg-[var(--color-paper-muted)]",
+        !canHover && "cursor-pointer",
+        className,
+      )}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       onClick={onClick}

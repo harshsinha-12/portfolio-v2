@@ -154,21 +154,6 @@
     "fallback": "assets/library-survey.webp"
   },
   {
-    "href": "https://github.com/harshsinha-12/rzpy-agent",
-    "image": "github-rzpy-agent.webp",
-    "fallback": "assets/recoveryos.webp"
-  },
-  {
-    "href": "https://github.com/harshsinha-12/rzpy-agent#readme",
-    "image": "github-rzpy-agent.webp",
-    "fallback": "assets/recoveryos.webp"
-  },
-  {
-    "href": "https://rzpy-agent-web.vercel.app",
-    "image": "rzpy-agent-web.webp",
-    "fallback": "assets/recoveryos.webp"
-  },
-  {
     "href": "https://github.com/harshsinha-12/-the-llm-trading-arena-frontend",
     "image": "github-llm-trading-arena-frontend.webp",
     "fallback": "assets/llm-trading-arena.webp"
@@ -182,21 +167,6 @@
     "href": "https://the-llm-trading-arena-frontend.vercel.app",
     "image": "llm-trading-arena-frontend.webp",
     "fallback": "assets/llm-trading-arena.webp"
-  },
-  {
-    "href": "https://github.com/harshsinha-12/Vritta",
-    "image": "github-vritta.webp",
-    "fallback": "assets/vritta.webp"
-  },
-  {
-    "href": "https://github.com/harshsinha-12/Vritta#readme",
-    "image": "github-vritta.webp",
-    "fallback": "assets/vritta.webp"
-  },
-  {
-    "href": "https://vritta-one.vercel.app/",
-    "image": "vritta-one.webp",
-    "fallback": "assets/vritta.webp"
   },
   {
     "href": "https://github.com/harshsinha-12/instagram-analysis",
@@ -284,5 +254,10 @@
   {
     "href": "https://youtu.be/_VJEoN7XD5c",
     "image": "youtube-scout.webp"
+  },
+  {
+    "href": "https://www.usevouch.io/",
+    "image": "vouch.webp",
+    "fallback": "assets/vouch-landing.webp"
   }
 ]
