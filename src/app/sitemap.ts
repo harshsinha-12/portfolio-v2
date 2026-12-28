@@ -1,54 +1,39 @@
 import type { MetadataRoute } from "next";
+import { siteConfig } from "@/data/portfolio";
 import { articlesIndexOgPath } from "@/lib/articleOgImage";
+import { getArticleLastModified, getPublishedArticles } from "@/lib/articles";
 import { getSiteUrl } from "@/lib/siteUrl";
 
 const siteUrl = getSiteUrl();
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const latestArticle = getPublishedArticles()
+    .map(getArticleLastModified)
+    .reduce<Date | undefined>(
+      (latest, date) => !latest || date > latest ? date : latest,
+      undefined,
+    );
+  const profileUpdated = new Date(siteConfig.updatedAt);
+  // The homepage also lists recent articles.
+  const homepageUpdated = latestArticle && latestArticle > profileUpdated
+    ? latestArticle
+    : profileUpdated;
+
+  // Only canonical, indexable HTML pages belong here. The article sitemap is
+  // advertised separately in robots.txt; agent files have their own discovery links.
   return [
     {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
+      url: new URL("/", siteUrl).toString(),
+      lastModified: homepageUpdated,
       images: [new URL("/og.jpg", siteUrl).toString()],
     },
     {
       url: `${siteUrl}/go`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
-    {
-      url: `${siteUrl}/llms.txt`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${siteUrl}/llms-full.txt`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${siteUrl}/api/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
     },
     {
       url: `${siteUrl}/articles`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
+      lastModified: latestArticle,
       images: [new URL(articlesIndexOgPath, siteUrl).toString()],
-    },
-    {
-      url: `${siteUrl}/articles/sitemap.xml`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.4,
     },
   ];
 }

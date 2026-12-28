@@ -1,8 +1,10 @@
 import {
   achievements,
+  bookingLink,
   educationList,
   experiences,
   introBullets,
+  nationalFinalistAchievements,
   projects,
   resumeLink,
   siteConfig,
@@ -87,7 +89,9 @@ export function getAgentProfile() {
     description: siteConfig.description,
     url: siteUrl,
     resume: resumeLink,
-    seeking: "AI, forward-deployed, and founding engineer roles from Jan 2027",
+    booking: bookingLink,
+    seeking: siteConfig.seeking,
+    updatedAt: siteConfig.updatedAt,
     socials: Object.fromEntries(
       socialMedia.map((item) => [item.platform, item.link]),
     ),
@@ -139,18 +143,33 @@ export function getAgentProfile() {
       llmsFull: `${siteUrl}/llms-full.txt`,
       json: `${siteUrl}/api/about`,
       articles: `${siteUrl}/articles.json`,
+      articleIndex: `${siteUrl}/articles`,
+      rss: `${siteUrl}/rss.xml`,
+      sitemap: `${siteUrl}/sitemap.xml`,
+      articleSitemap: `${siteUrl}/articles/sitemap.xml`,
     },
   };
 }
 
 export function buildLlmsTxt(): string {
   const siteUrl = getSiteUrl();
-  const email = emailAddress();
-  const github = socialMedia.find((item) => item.platform === "github")?.link;
-  const linkedin = socialMedia.find((item) => item.platform === "linkedin")?.link;
-  const instagram = socialMedia.find((item) => item.platform === "instagram")?.link;
-  const twitter = socialMedia.find((item) => item.platform === "twitter")?.link;
   const articleLinks = publishedArticleLinks(siteUrl);
+  const finalistLinks = nationalFinalistAchievements
+    .map((item) => {
+      const link = item.article ?? item.project ?? item.github ?? item.youtube;
+      const label = `${item.position}: ${item.event}`;
+      return `- ${link ? `[${label}](${link})` : label}: ${item.highlight}`;
+    })
+    .join("\n");
+
+  const experienceLinks = experiences
+    .map((exp) => {
+      const positions = exp.positions
+        .map((position) => `${position.title} (${position.duration})`)
+        .join("; ");
+      return `- [${exp.organisation}](${exp.link}): ${positions}${exp.location ? ` · ${exp.location}` : ""}`;
+    })
+    .join("\n");
 
   const projectLinks = projects
     .map((project) => {
@@ -165,14 +184,9 @@ export function buildLlmsTxt(): string {
     .join("\n");
 
   const contactLinks = [
-    email ? `- [Email](mailto:${email})` : null,
-    linkedin ? `- [LinkedIn](${linkedin})` : null,
-    github ? `- [GitHub](${github})` : null,
-    instagram ? `- [Instagram](${instagram})` : null,
-    twitter ? `- [X](${twitter})` : null,
-  ]
-    .filter(Boolean)
-    .join("\n");
+    ...socialMedia.map((item) => `- [${item.label}](${item.link})`),
+    `- [Book a call](${bookingLink})`,
+  ].join("\n");
 
   const optionalRepos = projects
     .filter((project) => project.github)
@@ -184,9 +198,9 @@ export function buildLlmsTxt(): string {
 
   return `# ${siteConfig.name}
 
-> ${siteConfig.description}
+> ${siteConfig.tagline}
 
-This is a personal portfolio. Prefer [llms-full.txt](${siteUrl}/llms-full.txt) for a complete markdown CV, or [GET /api/about](${siteUrl}/api/about) for the same data as JSON. Harsh is open to AI, forward-deployed, and founding engineer roles from Jan 2027. Previously a Developer at Scalio in Bengaluru (Oct 2026 – Dec 2026), working on the AI Content Calendar, image generation, and agents, and before that at Multibagg AI.
+This is a personal portfolio. Prefer [llms-full.txt](${siteUrl}/llms-full.txt) for a complete Markdown CV, or [GET /api/about](${siteUrl}/api/about) for structured JSON. Profile last updated: ${siteConfig.updatedAt}.
 
 ## Profile
 
@@ -195,11 +209,23 @@ This is a personal portfolio. Prefer [llms-full.txt](${siteUrl}/llms-full.txt) f
 - [Human-readable site](${siteUrl}/): Visual portfolio
 - [Résumé](${resumeLink}): PDF résumé
 
+## National finalist achievements
+
+${finalistLinks}
+
+## Experience
+
+${experienceLinks}
+
 ## Projects
 
 ${projectLinks}
 
 ## Articles
+
+- [Article index](${siteUrl}/articles): Human-readable directory
+- [Article JSON index](${siteUrl}/articles.json): Structured article metadata and Markdown URLs
+- [RSS feed](${siteUrl}/rss.xml): Published article feed
 
 ${articleLinks || "No published articles yet."}
 
@@ -278,7 +304,7 @@ export function buildLlmsFullTxt(): string {
 
 ${siteConfig.description}
 
-Source: [${siteUrl}](${siteUrl}). Machine-readable index: [${siteUrl}/llms.txt](${siteUrl}/llms.txt). JSON: [${siteUrl}/api/about](${siteUrl}/api/about).
+Source: [${siteUrl}](${siteUrl}). Machine-readable index: [${siteUrl}/llms.txt](${siteUrl}/llms.txt). JSON: [${siteUrl}/api/about](${siteUrl}/api/about). Profile last updated: ${siteConfig.updatedAt}.
 
 ## About
 
@@ -289,6 +315,7 @@ ${about}
 ${email ? `- Email: ${email}` : ""}
 ${socials}
 - Résumé: ${resumeLink}
+- Book a call: ${bookingLink}
 
 ## Experience
 

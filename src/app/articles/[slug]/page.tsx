@@ -19,6 +19,7 @@ import { siteConfig } from "@/data/portfolio";
 import { articleOgPath } from "@/lib/articleOgImage";
 import { getAllArticles, getArticle } from "@/lib/articles";
 import { getSiteUrl } from "@/lib/siteUrl";
+import { getPersonId, serializeJsonLd } from "@/lib/profileSeo";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -109,6 +110,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     image: new URL(articleOgPath(article.slug), getSiteUrl()).toString(),
     author: {
       "@type": "Person",
+      "@id": getPersonId(),
       name: siteConfig.name,
       url: getSiteUrl(),
     },
@@ -133,7 +135,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <header className="article-header">
         {article.draft ? <div className="article-draft-banner">Local draft preview</div> : null}

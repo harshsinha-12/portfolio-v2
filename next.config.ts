@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
           {
             key: "Link",
             value:
-              '</llms.txt>; rel="describedby"; type="text/markdown", </llms-full.txt>; rel="alternate"; type="text/markdown", </api/about>; rel="alternate"; type="application/json"',
+              '</llms.txt>; rel="describedby"; type="text/markdown", </llms-full.txt>; rel="alternate"; type="text/markdown", </api/about>; rel="alternate"; type="application/json", </rss.xml>; rel="alternate"; type="application/rss+xml"',
           },
         ],
       },

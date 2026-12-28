@@ -5,6 +5,7 @@ import { fetchGitHubActivity } from "@/lib/githubActivity";
 import { fetchExternalOSSContributions } from "@/lib/externalContributions";
 import { getScalioPRStats } from "@/lib/scalioPullRequests";
 import { ossContributions, siteConfig } from "@/data/portfolio";
+import { buildProfilePageJsonLd, serializeJsonLd } from "@/lib/profileSeo";
 
 export default async function Home() {
   let initialContributions;
@@ -26,13 +27,19 @@ export default async function Home() {
   const articles = allArticles.slice(0, 3);
 
   return (
-    <SiteShell
-      initialContributions={initialContributions}
-      ossContributions={contributions}
-      scalioPRStats={scalioPRStats}
-      githubActivity={githubActivity}
-      articles={articles}
-      hasMoreArticles={allArticles.length > articles.length}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildProfilePageJsonLd()) }}
+      />
+      <SiteShell
+        initialContributions={initialContributions}
+        ossContributions={contributions}
+        scalioPRStats={scalioPRStats}
+        githubActivity={githubActivity}
+        articles={articles}
+        hasMoreArticles={allArticles.length > articles.length}
+      />
+    </>
   );
 }

@@ -11,7 +11,13 @@ export const metadata: Metadata = {
   title: "Articles",
   description:
     "Field notes from Harsh Sinha on AI agents, backend systems, quant, and building products.",
-  alternates: { canonical: "/articles" },
+  alternates: {
+    canonical: "/articles",
+    types: {
+      "application/json": [{ url: "/articles.json", title: "Article index" }],
+      "application/rss+xml": [{ url: "/rss.xml", title: "Field Notes RSS feed" }],
+    },
+  },
   openGraph: {
     type: "website",
     title: "Articles | Harsh Sinha",
