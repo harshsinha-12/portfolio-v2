@@ -7,6 +7,8 @@ type SectionHeadingProps = {
   trailing?: React.ReactNode;
   className?: string;
   onMat?: boolean;
+  /** "lg" is the larger title used above the full-width pinned sheets. */
+  size?: "default" | "lg";
 };
 
 export function SectionHeading({
@@ -16,6 +18,7 @@ export function SectionHeading({
   trailing,
   className,
   onMat = false,
+  size = "default",
 }: SectionHeadingProps) {
   const textColor = onMat
     ? "text-[var(--color-heading-on-mat)]"
@@ -32,7 +35,11 @@ export function SectionHeading({
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <h2
           id={id}
-          className={cn("text-xl font-semibold tracking-tight sm:text-2xl", textColor)}
+          className={cn(
+            "font-semibold tracking-tight",
+            size === "lg" ? "text-[1.625rem] sm:text-[2rem]" : "text-xl sm:text-2xl",
+            textColor,
+          )}
           style={{ fontFamily: "var(--font-display)" }}
         >
           {title}
@@ -45,7 +52,7 @@ export function SectionHeading({
         </h2>
         {trailing}
       </div>
-      <div className={cn("mt-2 h-0.5 w-10 rounded-full", ruleColor)} aria-hidden="true" />
+      <div className={cn("mt-2 w-10 rounded-full", size === "lg" ? "h-[3px] sm:w-11" : "h-0.5", ruleColor)} aria-hidden="true" />
     </div>
   );
 }

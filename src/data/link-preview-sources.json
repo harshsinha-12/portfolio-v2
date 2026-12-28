@@ -284,5 +284,10 @@
   {
     "href": "https://youtu.be/_VJEoN7XD5c",
     "image": "youtube-scout.webp"
+  },
+  {
+    "href": "https://vouch-rosy-three.vercel.app",
+    "image": "vouch.webp",
+    "fallback": "assets/vouch-landing.webp"
   }
 ]

@@ -26,6 +26,17 @@
   --color-ink-muted: oklch(48% 0.02 160);
   --color-ink-subtle: oklch(62% 0.02 160);
 
+  /* Colour: pinned sheets (shop window, project board, tech pipeline) */
+  --color-ink-deep: oklch(29.5% 0.042 180);
+  --color-accent-ink: oklch(52% 0.15 36);
+  --color-tape: oklch(89% 0.11 95 / 0.75);
+  --color-highlighter: oklch(89% 0.11 95);
+  --color-peach: oklch(85% 0.07 46);
+  --color-step-green: oklch(93.5% 0.012 140);
+  --color-step-sand: oklch(94% 0.011 98);
+  --shadow-sheet: 5px 8px 0 oklch(19% 0.025 165 / 0.3);
+  --shadow-shot: 3px 4px 0 oklch(19% 0.025 165 / 0.22);
+
   /* Colour — accent & focus */
   --color-accent: oklch(70% 0.17 35);
   --color-accent-hover: oklch(62% 0.17 35);

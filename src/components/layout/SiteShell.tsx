@@ -9,6 +9,7 @@ import { SoundProvider } from "@/components/sound/SoundProvider";
 import { ProfileSection } from "@/components/sections/Profile";
 import { TimelineSection } from "@/components/sections/Timeline";
 import { AchievementsSection } from "@/components/sections/Achievements";
+import { ShopWindowSection } from "@/components/sections/ShopWindow";
 import { ProjectsSection } from "@/components/sections/Projects";
 import { TechStackSection } from "@/components/sections/TechStack";
 import { ArticlesSection } from "@/components/sections/Articles";
@@ -52,6 +53,7 @@ export function SiteShell({
                 githubActivity={githubActivity}
               />
               <TimelineSection />
+              <ShopWindowSection />
               <ProjectsSection />
               <TechStackSection />
               <AchievementsSection />
