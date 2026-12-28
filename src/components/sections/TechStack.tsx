@@ -1,5 +1,7 @@
-import { createElement, Fragment } from "react";
+import { createElement } from "react";
 import Image from "next/image";
+import { FiMail } from "react-icons/fi";
+import type { IconType } from "react-icons";
 import { PaperSheet } from "@/components/decor/PaperSheet";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
@@ -12,6 +14,18 @@ import {
 import { getStackIcon, getStackImageIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
+/** Short names used on this sheet that the shared icon map knows differently. */
+const iconAliases: Record<string, string> = {
+  Express: "Express.js",
+  "WhatsApp API": "WhatsApp Business API",
+};
+
+const extraIcons: Record<string, IconType> = { "AWS SES": FiMail };
+
+function getToolIcon(name: string) {
+  return getStackIcon(iconAliases[name] ?? name) ?? extraIcons[name];
+}
+
 function ToolMark({ item }: { item: TechStepItem }) {
   if (item.technique) {
     return (
@@ -22,7 +36,7 @@ function ToolMark({ item }: { item: TechStepItem }) {
   }
 
   const imageIcon = getStackImageIcon(item.name);
-  const Icon = getStackIcon(item.name);
+  const Icon = getToolIcon(item.name);
 
   return (
     <span
@@ -127,33 +141,50 @@ export function TechStackSection() {
           ))}
         </ol>
 
-        <div className="mt-6 grid gap-5 px-1 lg:mt-8 lg:grid-cols-2 lg:gap-x-12 lg:border-t lg:border-[var(--color-ink)]/15 lg:px-0 lg:pt-5">
+        <div className="mt-6 grid gap-6 px-1 lg:mt-8 lg:grid-cols-2 lg:gap-x-12 lg:border-t lg:border-[var(--color-ink)]/15 lg:px-0 lg:pt-5">
           {techShelves.map((shelf) => (
             <section key={shelf.title}>
               <h4 className="font-hand text-[1.375rem] text-[var(--color-ink-deep)] lg:text-[1.625rem]">
                 {shelf.title}
               </h4>
-              <p className="mt-1 text-[1.0625rem] leading-7 font-medium text-[var(--color-ink)] lg:text-[1.3125rem] lg:leading-[34px]">
-                {shelf.lines.map((line, lineIndex) => (
-                  <Fragment key={line.join()}>
-                    <span className="lg:block">{line.join(" · ")}</span>
-                    {lineIndex < shelf.lines.length - 1 ? (
-                      <span className="lg:hidden"> · </span>
-                    ) : null}
-                  </Fragment>
+              <ul className="mt-3 grid grid-cols-2 gap-x-2 gap-y-3 sm:grid-cols-4 lg:grid-cols-3">
+                {shelf.items.map((name) => (
+                  <li key={name} className="flex min-w-0 items-center gap-2 min-[1200px]:gap-2.5">
+                    <ToolMark item={{ name }} />
+                    <span className="text-[0.8125rem] leading-tight font-semibold text-[var(--color-ink)] min-[1200px]:text-[0.9375rem]">
+                      {name}
+                    </span>
+                  </li>
                 ))}
-              </p>
+              </ul>
             </section>
           ))}
         </div>
 
-        <div className="mt-5 border-t border-[var(--color-ink)]/10 px-1 pt-3 lg:grid lg:grid-cols-[10.75rem_minmax(0,1fr)] lg:items-start lg:px-0 lg:pt-4">
+        <div className="mt-6 border-t border-[var(--color-ink)]/10 px-1 pt-3 lg:px-0 lg:pt-4">
           <h4 className="font-hand text-base text-[var(--color-accent-ink)] lg:text-xl">
             also in the drawer
           </h4>
-          <p className="mt-1 text-[0.8125rem] leading-[21px] text-[var(--color-ink-muted)] lg:mt-0">
-            {techDrawer.join(" · ")}
-          </p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {techDrawer.map((name) => {
+              const Icon = getToolIcon(name);
+
+              return (
+                <li
+                  key={name}
+                  className="flex items-center gap-1.5 rounded-full border border-[var(--color-ink)]/10 bg-white/70 px-2.5 py-1 text-[0.8125rem] text-[var(--color-ink-muted)]"
+                >
+                  {Icon
+                    ? createElement(Icon, {
+                        className: "size-3.5 shrink-0 text-[var(--color-ink)]",
+                        "aria-hidden": true,
+                      })
+                    : null}
+                  {name}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </PaperSheet>
     </section>

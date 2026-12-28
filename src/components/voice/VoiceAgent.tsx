@@ -212,7 +212,7 @@ function VoiceAgentDock() {
           >
             {transcript.length === 0 ? (
               <p className="voice-sheet__empty">
-                Ask what Harsh builds, or say “open RecoveryOS.”
+                Ask what Harsh builds, or say “open Scout.”
               </p>
             ) : (
               <VoiceTranscript items={transcript} />

@@ -587,23 +587,14 @@ export const techPipeline: TechStep[] = [
   },
 ];
 
-/** Each inner array is one line on wide screens; lines reflow on small ones. */
 export const techShelves = [
   {
     title: "Ship the product",
-    lines: [
-      ["TypeScript", "Python", "React"],
-      ["Next.js", "Expo", "Node.js"],
-      ["Fastify", "Tailwind CSS"],
-    ],
+    items: ["TypeScript", "Python", "React", "Next.js", "Expo", "Node.js", "Fastify", "Tailwind CSS"],
   },
   {
     title: "Keep it running",
-    lines: [
-      ["PostgreSQL", "Drizzle", "Prisma"],
-      ["Docker", "Azure", "Grafana"],
-      ["Zod", "Vitest"],
-    ],
+    items: ["PostgreSQL", "Drizzle", "Prisma", "Docker", "Azure", "Grafana", "Zod", "Vitest"],
   },
 ];
 
@@ -614,11 +605,55 @@ export const techDrawer = [
 ];
 
 /**
+ * Vouch's release state. To go live, change "preview" to "live" on the
+ * `vouch` line below. Only do that once real AI is actually running.
+ * Add store URLs to `vouchApps` when the apps are published.
+ */
+const vouchStages = {
+  preview: {
+    badge: "early preview",
+    note: undefined as string | undefined,
+    cta: "Open the preview",
+    status: "Early preview",
+    tileTag: "early preview",
+    tileLink: "Preview",
+    highlight: "Early preview",
+    about: " It is an early preview.",
+  },
+  live: {
+    badge: undefined,
+    note: undefined,
+    cta: "Open Vouch",
+    status: undefined,
+    tileTag: undefined,
+    tileLink: "Live",
+    highlight: "Job referrals built on proof",
+    about: "",
+  },
+};
+
+export const vouch = vouchStages["preview"];
+
+const vouchUrl = "https://www.usevouch.io/";
+
+export const vouchApps: ShopApps = {
+  coming: "iOS and Android apps coming",
+  appStore: undefined,
+  googlePlay: undefined,
+};
+
+export const vouchAppsLine =
+  vouchApps.appStore || vouchApps.googlePlay ? "" : ` ${vouchApps.coming}.`;
+
+/**
  * Things Harsh makes to sell. The first one is the flagship. Two show as equal
  * windows; with three or four the flagship keeps the full window and the rest
  * sit on a shelf under it.
  */
 export type ShopScreen = { src: string; alt: string };
+
+/** Store links render only once they have a URL. Until one does, `coming` shows. */
+export type ShopApps = { coming: string; appStore?: string; googlePlay?: string };
 
 export type ShopProduct = {
   id: string;
@@ -627,30 +662,28 @@ export type ShopProduct = {
   tagline: [string, string?];
   pitch: string[];
   link: { label: string; href: string };
-  /** Honest limits of the product. Always shown next to it. */
+  apps?: ShopApps;
+  /** Optional small print under the button. */
   note?: string;
-  caption?: string;
   cover: ShopScreen & { width: number; height: number };
   /** Phone screens for the flagship window. Without them it shows the cover. */
   phones?: { wide: [ShopScreen, ShopScreen]; narrow: [ShopScreen, ShopScreen] };
 };
 
-const vouchUrl = "https://vouch-rosy-three.vercel.app";
-
 export const shopProducts: ShopProduct[] = [
   {
     id: "vouch",
     name: "Vouch",
-    badge: "early preview",
+    badge: vouch.badge,
     tagline: ["Job referrals", "built on proof."],
     pitch: [
       "Paste a job link.",
       "See who could refer you, and why.",
       "You edit the ask, then send it.",
     ],
-    link: { label: "Open the preview", href: vouchUrl },
-    note: "Runs end to end on made-up data. No real AI model has been called yet.",
-    caption: "real screens, made-up people",
+    link: { label: vouch.cta, href: vouchUrl },
+    apps: vouchApps,
+    note: vouch.note,
     cover: {
       src: "/assets/vouch-landing.webp",
       alt: "Vouch landing page: Get referred by someone who means it",
@@ -1165,6 +1198,8 @@ export type ProjectCard = {
   /** Right-hand column of a board row. */
   meta?: string;
   liveLabel?: string;
+  /** CSS object-position, for screenshots that need a particular crop. */
+  imagePosition?: string;
   /** Proof lines for the featured project, and their one-line small-screen form. */
   facts?: string[];
   mobileFact?: string;
@@ -1212,15 +1247,17 @@ export const projects: Project[] = [
     title: "Vouch",
     link: vouchUrl,
     image: "/assets/vouch-landing.webp",
-    status: "Early preview",
+    status: vouch.status,
     card: {
       blurb: "Job referrals built on proof. Show the work, then ask.",
-      tag: "early preview",
-      liveLabel: "Preview",
+      tag: vouch.tileTag,
+      liveLabel: vouch.tileLink,
     },
     content:
-      "Job referrals built on proof. Build a profile from your work, paste a job link, see who could refer you and why, edit the ask, and send it yourself. An early preview that runs end to end on made-up data. No real AI model has been called yet.",
-    highlight: "Early preview · made-up data · no real AI model called yet",
+      "Job referrals built on proof. Build a profile from your work, paste a job link, see who could refer you and why, edit the ask, and send it yourself." +
+      vouch.about +
+      vouchAppsLine,
+    highlight: vouch.highlight,
     stack: [
       { name: "Next.js" },
       { name: "TypeScript" },
@@ -1319,7 +1356,8 @@ export const projects: Project[] = [
     card: {
       blurb: "iPhone LiDAR floor plans with damage evidence.",
       mobileBlurb: "Floor plans with damage proof",
-      meta: "Python · OpenCV",
+      tag: "Room AI take-home",
+      imagePosition: "50% 24%",
     },
     content:
       "Imagine assessing a house for an insurance claim: every wall and patch of damage needs measuring. This local pipeline uses iPhone LiDAR to map the floor area and room geometry, then computer vision and LLMs to find and classify damage, producing a measured floor plan with evidence for an estimate.",
@@ -1344,7 +1382,8 @@ export const projects: Project[] = [
     card: {
       blurb: "LiDAR walk-through to a replacement-cost report.",
       mobileBlurb: "LiDAR walk to a cost report",
-      meta: "Swift · vision",
+      tag: "replacement-cost survey",
+      mobileTag: "cost survey",
     },
     content:
       "An iPhone LiDAR app uses a live AI guide to walk a surveyor through the library's floor plan, damage, shelves, and other objects. Computer vision counts books from their spines; ISBN, barcode, and title evidence help identify editions; web searches draft local prices. After sealing, two models independently review the same evidence, and Jev suggests recapture or human review under fixed rules. An offline reinforcement-learning loop is designed to improve that routing, while a signed report estimates the whole library's replacement cost.",
@@ -1360,30 +1399,6 @@ export const projects: Project[] = [
       { name: "YOLO" },
       { name: "LiDAR" },
       { name: "Reinforcement learning" },
-    ],
-  },
-  {
-    id: "recovery-os",
-    title: "RecoveryOS",
-    github: "https://github.com/harshsinha-12/rzpy-agent",
-    readme: "https://github.com/harshsinha-12/rzpy-agent#readme",
-    link: "https://rzpy-agent-web.vercel.app",
-    image: "/assets/recoveryos.webp",
-    card: {
-      blurb: "AI proposes one action. Policy decides whether it runs.",
-      tag: "Razorpay AI Buildathon",
-      mobileTag: "Razorpay buildathon",
-    },
-    content:
-      "An explainable revenue-recovery system for Razorpay merchants: AI proposes one bounded action, deterministic policy guards execution, and durable workflows follow failed payments to auditable outcomes.",
-    highlight: "Razorpay AI Buildathon · verified Test Mode recovery flow",
-    stack: [
-      { name: "Next.js" },
-      { name: "Fastify" },
-      { name: "Redis" },
-      { name: "PostgreSQL" },
-      { name: "OpenAI" },
-      { name: "Razorpay" },
     ],
   },
   {
@@ -1409,32 +1424,6 @@ export const projects: Project[] = [
       { name: "Redis" },
       { name: "OpenAI" },
       { name: "Tailwind CSS" },
-    ],
-  },
-  {
-    id: "vritta-ai",
-    title: "Vritta AI",
-    github: "https://github.com/harshsinha-12/Vritta",
-    readme: "https://github.com/harshsinha-12/Vritta#readme",
-    image: "/assets/vritta.webp",
-    link: "https://vritta-one.vercel.app/",
-    card: {
-      blurb: "Ranked market news, traceable to its source.",
-      mobileBlurb: "Ranked, traceable market news",
-      meta: "Next.js · Pinecone",
-    },
-    content:
-      "A financial-news platform for following topics and regions on demand. It fetches news, filings, and disclosures, ranks their importance, and connects related items to structured, traceable events with source context and materiality. Its current focus is Indian equities, helping researchers move from a headline to the evidence behind it.",
-    highlight: "Ranked financial news · traceable events · Indian equities first",
-    stack: [
-      { name: "Next.js" },
-      { name: "TypeScript" },
-      { name: "Redis" },
-      { name: "Vitest" },
-      { name: "BullMQ" },
-      { name: "Pinecone" },
-      { name: "Azure" },
-      { name: "PostgreSQL" },
     ],
   },
   {
@@ -1510,11 +1499,11 @@ export const projects: Project[] = [
 /** Which project goes where on the pinned board. */
 export const projectBoard = {
   featured: "scout",
-  pinned: ["vouch", "tourist", "recovery-os", "kaam-ki-baat"],
+  /** Three across on wide screens. */
+  pinned: ["vouch", "tourist", "kaam-ki-baat"],
+  /** Two wider tiles under them. */
+  large: ["library-survey", "lidar-room-capture"],
   listed: [
-    "library-survey",
-    "lidar-room-capture",
-    "vritta-ai",
     "llm-trading-arena-frontend",
     "go-rabbit",
     "instagram-creative-intelligence",

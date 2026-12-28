@@ -5,7 +5,7 @@ import type { SiteAction, VoicePreview } from "@/voice/types";
 export const sectionBlurbs: Record<string, string> = {
   profile: "Who Harsh is, the roles he is open to from Jan 2027, and how to reach him.",
   experience: "Previously Developer at Scalio in Bengaluru, Oct 2026 – Dec 2026, and Founder's Office & AI Engineer at Multibagg AI, plus IIT Patna.",
-  projects: "Scout, Vouch, Tourist, RecoveryOS, Kaam Ki Baat, and more.",
+  projects: "Scout, Vouch, Tourist, Kaam Ki Baat, Library Survey, and more.",
   "tech-stack": "Agents first: orchestrate, retrieve, evaluate, and run, then the product stack.",
   hackathons: "Olympiads, hackathons, and certifications on the clothesline.",
   articles: "Field notes on agents, backend, and building in public.",

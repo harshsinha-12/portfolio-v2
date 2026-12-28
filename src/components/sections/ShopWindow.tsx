@@ -35,6 +35,49 @@ function ProductLink({ product, className }: { product: ShopProduct; className: 
   );
 }
 
+/** Store links once they exist, a plain "coming" line until then. */
+function ProductApps({ product, className }: { product: ShopProduct; className?: string }) {
+  const { apps } = product;
+  if (!apps) return null;
+
+  const stores = [
+    { label: "App Store", href: apps.appStore },
+    { label: "Google Play", href: apps.googlePlay },
+  ].filter((store): store is { label: string; href: string } => Boolean(store.href));
+
+  if (stores.length === 0) {
+    return <p className={cn("text-sm text-[var(--color-ink-muted)]", className)}>{apps.coming}</p>;
+  }
+
+  return (
+    <p className={cn("flex flex-wrap gap-x-4 text-sm font-semibold", className)}>
+      {stores.map((store) => (
+        <a
+          key={store.label}
+          href={store.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${product.name} on ${store.label}`}
+          onClick={() =>
+            track("project_link_clicked", {
+              project_id: product.id,
+              project_name: product.name,
+              link_type: store.label,
+            })
+          }
+          className={cn(
+            focusClassName,
+            "inline-flex min-h-7 items-center gap-1 text-[var(--color-ink)] hover:text-[var(--color-accent-hover)]",
+          )}
+        >
+          {store.label}
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </p>
+  );
+}
+
 function Phone({
   screen,
   sizes,
@@ -73,8 +116,7 @@ function Cover({ product, sizes }: { product: ShopProduct; sizes: string }) {
 
 /** Screens for the flagship: one laid-out collage when wide, two phones when narrow. */
 function FlagshipScreens({ product }: { product: ShopProduct }) {
-  const { phones, caption } = product;
-  const captionClassName = "-rotate-2 font-hand text-[var(--color-ink-deep)]";
+  const { phones } = product;
 
   return (
     <>
@@ -97,21 +139,11 @@ function FlagshipScreens({ product }: { product: ShopProduct }) {
             />
           </>
         ) : null}
-        {caption ? (
-          <p
-            className={cn(
-              captionClassName,
-              "absolute top-[76.5%] left-[4%] text-[min(1.375rem,3.14cqw)] whitespace-nowrap",
-            )}
-          >
-            {caption}
-          </p>
-        ) : null}
       </div>
 
       <div className="mx-auto w-full max-w-sm lg:hidden">
         {phones ? (
-          <div className="flex items-start gap-3.5 pb-5">
+          <div className="flex items-start gap-3.5">
             <Phone
               screen={phones.narrow[0]}
               sizes="(min-width: 1024px) 1px, 180px"
@@ -128,9 +160,6 @@ function FlagshipScreens({ product }: { product: ShopProduct }) {
             <Cover product={product} sizes="(min-width: 1024px) 1px, 384px" />
           </div>
         )}
-        {caption ? (
-          <p className={cn(captionClassName, "mt-4 text-center text-base")}>{caption}</p>
-        ) : null}
       </div>
     </>
   );
@@ -184,8 +213,12 @@ function Flagship({ product }: { product: ShopProduct }) {
             product={product}
             className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--color-ink-deep)] px-5 text-[0.9375rem] font-semibold text-white transition-transform hover:-translate-y-0.5 lg:inline-flex lg:h-11 lg:w-auto"
           />
+          <ProductApps
+            product={product}
+            className="mt-3 justify-center text-center lg:justify-start lg:text-left"
+          />
           {product.note ? (
-            <p className="mx-auto mt-4 max-w-80 text-center text-sm leading-[22px] text-[var(--color-ink-subtle)] lg:mx-0 lg:mt-[70px] lg:border-t lg:border-[var(--color-ink)]/15 lg:pt-[18px] lg:text-left">
+            <p className="mx-auto mt-4 max-w-80 text-center text-sm leading-[22px] text-[var(--color-ink-subtle)] lg:mx-0 lg:mt-9 lg:border-t lg:border-[var(--color-ink)]/15 lg:pt-[18px] lg:text-left">
               {product.note}
             </p>
           ) : null}
@@ -227,6 +260,7 @@ function ProductWindow({ product }: { product: ShopProduct }) {
           className="inline-flex gap-1 text-[0.8125rem] font-semibold text-[var(--color-ink)] hover:text-[var(--color-accent-hover)]"
         />
       </div>
+      <ProductApps product={product} className="mt-2" />
       {product.note ? (
         <p className="mt-auto pt-3 text-xs leading-5 text-[var(--color-ink-subtle)]">
           {product.note}

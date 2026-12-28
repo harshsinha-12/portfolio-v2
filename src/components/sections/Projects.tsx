@@ -130,7 +130,14 @@ function ProjectShot({
   return (
     <div className={frameClassName}>
       {project.image ? (
-        <Image src={project.image} alt="" fill sizes={sizes} className="object-cover" />
+        <Image
+          src={project.image}
+          alt=""
+          fill
+          sizes={sizes}
+          className="object-cover"
+          style={{ objectPosition: project.card.imagePosition }}
+        />
       ) : null}
     </div>
   );
@@ -225,7 +232,15 @@ function FeaturedProject({ project }: { project: Project }) {
   );
 }
 
-function PinnedTile({ project }: { project: Project }) {
+function PinnedTile({
+  project,
+  large = false,
+  className,
+}: {
+  project: Project;
+  large?: boolean;
+  className?: string;
+}) {
   const { card } = project;
   const title = card.title ?? project.title;
 
@@ -233,14 +248,21 @@ function PinnedTile({ project }: { project: Project }) {
     <article
       id={`project-${project.id}`}
       data-voice-target="true"
-      className="flex min-w-0 scroll-mt-24 flex-col"
+      className={cn("flex min-w-0 scroll-mt-24 flex-col", className)}
     >
       <div className="relative">
         <BoardPin />
         <ProjectShot
           project={project}
-          sizes="(min-width: 1024px) 250px, (min-width: 640px) 44vw, 42vw"
-          className="aspect-[158/84] lg:aspect-[250/142]"
+          sizes={
+            large
+              ? "(min-width: 1024px) 524px, 92vw"
+              : "(min-width: 1024px) 341px, (min-width: 640px) 44vw, 42vw"
+          }
+          className={cn(
+            "aspect-[158/84]",
+            large ? "lg:aspect-[524/230]" : "lg:aspect-[250/142]",
+          )}
         />
       </div>
       <h3 className="mt-2.5 text-[1.0625rem] leading-tight font-semibold tracking-[-0.02em] text-[var(--color-ink)] lg:mt-5 lg:text-[1.3125rem]">
@@ -327,7 +349,9 @@ function BoardRow({ project }: { project: Project }) {
 export function ProjectsSection() {
   const featured = getProject(projectBoard.featured);
   const pinned = projectBoard.pinned.map(getProject);
+  const large = projectBoard.large.map(getProject);
   const listed = projectBoard.listed.map(getProject);
+  const oddTiles = (pinned.length + large.length) % 2 === 1;
 
   return (
     <section
@@ -341,9 +365,20 @@ export function ProjectsSection() {
       <PaperSheet className="px-4 pt-8 pb-4 lg:px-10 lg:pt-12 lg:pb-6">
         <FeaturedProject project={featured} />
 
-        <div className="mt-4 grid grid-cols-2 gap-x-2.5 gap-y-5 border-t border-[var(--color-ink)]/15 pt-5 lg:mt-[38px] lg:grid-cols-4 lg:gap-x-6 lg:pt-10">
+        <div className="mt-4 grid grid-cols-2 gap-x-2.5 gap-y-5 border-t border-[var(--color-ink)]/15 pt-5 lg:mt-[38px] lg:grid-cols-6 lg:gap-x-6 lg:gap-y-10 lg:pt-10">
           {pinned.map((project) => (
-            <PinnedTile key={project.id} project={project} />
+            <PinnedTile key={project.id} project={project} className="lg:col-span-2" />
+          ))}
+          {large.map((project, index) => (
+            <PinnedTile
+              key={project.id}
+              project={project}
+              large
+              className={cn(
+                "lg:col-span-3",
+                oddTiles && index === large.length - 1 && "max-lg:col-span-2",
+              )}
+            />
           ))}
         </div>
 
