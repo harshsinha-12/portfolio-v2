@@ -168,6 +168,13 @@ export function getPublishedArticles() {
   return getAllArticles({ includeDrafts: false });
 }
 
+/** Prefer a genuine content edit date, falling back to the validated publication date. */
+export function getArticleLastModified(article: Pick<ArticleSummary, "date" | "updatedAt">): Date {
+  const published = new Date(article.date);
+  const updated = article.updatedAt ? new Date(article.updatedAt) : published;
+  return Number.isFinite(updated.getTime()) && updated > published ? updated : published;
+}
+
 export function buildArticleMarkdown(article: Article, siteUrl: string) {
   const articleUrl = new URL(
     article.canonical ?? `/articles/${article.slug}`,

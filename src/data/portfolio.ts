@@ -3,16 +3,8 @@ export const bookingLink = "https://cal.com/harsh-sinha-hgmcxd";
 export const resumeLink =
   "https://drive.google.com/file/d/1Iq1ZV_sMimkoGrNui8gR6_VP04-el2TD/view?usp=sharing";
 
-export const siteConfig = {
-  name: "Harsh Sinha",
-  title: "Harsh Sinha | AI Engineer",
-  description:
-    "AI engineer open to AI, forward-deployed, and founding engineer roles from Jan 2027 · Prev @ Scalio & Multibagg AI · IIT Patna '27.",
-  url: "https://www.harshsinha.dev",
-  githubUsername: "harshsinha-12",
-  role: "AI Engineer",
-  tagline: "Open to AI, forward-deployed & founding engineer roles from Jan 2027 · Prev @ Scalio & Multibagg AI · National Finalist: Wispr Flow × Scaler Hackathon (Build for Bharat) & IFF-FinTech Olympiad’24 · IIT Patna'27",
-};
+const roleAvailability = "Jan 2027";
+const targetRoles = "AI, forward-deployed & founding engineer roles";
 
 /** GitHub contribution graph — tweak months, labels, and sizing here. */
 export const githubGraphConfig = {
@@ -132,7 +124,7 @@ export type IntroBullet = {
 
 const openRolesSegment: IntroSegment = {
   type: "hand",
-  value: "AI, forward-deployed & founding engineer roles",
+  value: targetRoles,
 };
 
 const scalioSegment: IntroSegment = {
@@ -156,7 +148,7 @@ const multibaggSegment: IntroSegment = {
 export const profileTaglineSegments: IntroSegment[] = [
   { type: "text", value: "Open to " },
   openRolesSegment,
-  { type: "text", value: " from Jan 2027 · Prev @ " },
+  { type: "text", value: ` from ${roleAvailability} · Prev @ ` },
   scalioSegment,
   { type: "text", value: " & " },
   multibaggSegment,
@@ -166,13 +158,29 @@ export const profileTaglineSegments: IntroSegment[] = [
   },
 ];
 
+export const siteConfig = {
+  name: "Harsh Sinha",
+  title: "Harsh Sinha | AI Engineer",
+  description:
+    `Harsh Sinha, AI engineer, IIT Patna '27. Ex-Scalio & Multibagg AI. National finalist: Build for Bharat (Wispr Flow × Scaler) & IFF FinTech Olympiad '24. Open from ${roleAvailability}.`,
+  url: "https://www.harshsinha.dev",
+  githubUsername: "harshsinha-12",
+  role: "AI Engineer",
+  seeking: `${targetRoles} from ${roleAvailability}`,
+  tagline: profileTaglineSegments
+    .map((segment) => (segment.type === "link" ? segment.label : segment.value))
+    .join(""),
+  // Update only when the public profile content changes, not on every build.
+  updatedAt: "2026-12-28",
+};
+
 export const introBullets: IntroBullet[] = [
   {
     id: "intro-1",
     segments: [
       { type: "text", value: "I'm open to " },
       openRolesSegment,
-      { type: "text", value: " from Jan 2027. Previously, I was a " },
+      { type: "text", value: ` from ${roleAvailability}. Previously, I was a ` },
       { type: "hand", value: "Developer" },
       { type: "text", value: " at " },
       { ...scalioSegment, image: "/assets/scalio.webp" },
@@ -1044,7 +1052,7 @@ export const achievements: Achievement[] = [
     icon: "/assets/scout-build-for-bharat.webp",
     photo: "/assets/scout-build-for-bharat.webp",
     companyIcon: "/assets/wispr-flow.png",
-    event: "Build for Bharat · Scaler × Wispr",
+    event: "Build for Bharat · Scaler × Wispr Flow",
     position: "National Finalist",
     highlight:
       "National finalist out of 1 lakh+ entries nationwide. Built Scout with Charan and Dhruv.",
@@ -1179,6 +1187,11 @@ export const achievements: Achievement[] = [
     rotation: -1.2,
   },
 ];
+
+/** Awards featured in the profile's agent and search-engine representations. */
+export const nationalFinalistAchievements = achievements.filter(
+  (achievement) => achievement.position === "National Finalist",
+);
 
 export type Project = {
   id: string;

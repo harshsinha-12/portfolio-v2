@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { Inter, Indie_Flower } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { VoiceAgent } from "@/components/voice/VoiceAgent";
-import { siteConfig } from "@/data/portfolio";
+import {
+  educationList,
+  experiences,
+  nationalFinalistAchievements,
+  siteConfig,
+} from "@/data/portfolio";
 import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
@@ -29,13 +34,12 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "Harsh Sinha",
-    "AI Engineer",
-    "Scalio",
+    siteConfig.name,
+    siteConfig.role,
+    ...experiences.map((item) => item.organisation),
+    ...nationalFinalistAchievements.map((item) => item.event),
+    ...educationList.map((item) => item.title),
     "Video Agents",
-    "Multibagg AI",
-    "IFF-FinTech Olympiad’24",
-    "IIT Patna'27",
     "Software Developer",
     "Quant",
     "Backend",
@@ -82,33 +86,10 @@ export const metadata: Metadata = {
         { url: "/llms.txt", title: "llms.txt" },
         { url: "/llms-full.txt", title: "Full markdown CV" },
       ],
-      "application/json": "/api/about",
+      "application/json": [{ url: "/api/about", title: "JSON profile" }],
       "application/rss+xml": [{ url: "/rss.xml", title: "Harsh Sinha — Field Notes" }],
     },
   },
-};
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Harsh Sinha",
-  jobTitle: siteConfig.role,
-  description: siteConfig.description,
-  alumniOf: [
-    {
-      "@type": "CollegeOrUniversity",
-      name: "Indian Institute of Technology Patna",
-      url: "https://www.iitp.ac.in/",
-    },
-  ],
-  url: siteUrl,
-  sameAs: [
-    "https://www.linkedin.com/in/harshsinha12",
-    "https://github.com/harshsinha-12",
-    "https://www.instagram.com/harshsinha.12/",
-    "https://x.com/sinhaharsh12",
-  ],
-  image: `${siteUrl}/assets/profile-pic.jpg`,
 };
 
 export default function RootLayout({
@@ -123,22 +104,6 @@ export default function RootLayout({
     >
       <head>
         <link rel="describedby" href="/llms.txt" type="text/markdown" />
-        <link
-          rel="alternate"
-          type="text/markdown"
-          href="/llms-full.txt"
-          title="Full markdown CV"
-        />
-        <link
-          rel="alternate"
-          type="application/json"
-          href="/api/about"
-          title="JSON profile"
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
       </head>
       <body className="min-h-full">
         {children}
