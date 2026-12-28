@@ -52,7 +52,7 @@ export function ConnectChooser() {
           <h1 className="text-shadow-on-mat mt-1.5 text-[1.85rem] leading-none font-semibold tracking-tight text-[var(--color-heading-on-mat)]">
             {siteConfig.name}
           </h1>
-          <p className="mt-2 text-sm text-[var(--color-on-mat)]/80">AI engineer at Scalio</p>
+          <p className="mt-2 text-sm text-[var(--color-on-mat)]/80">AI engineer, open to roles from Jan 2027</p>
         </div>
       </header>
 

@@ -166,7 +166,7 @@ export function connectCardSvg(): string {
     <g transform="rotate(-7 540 108)">
       <rect x="456" y="92" width="168" height="32" rx="3" fill="#ffd060" fill-opacity="0.82"/>
     </g>
-    <text x="${textX}" y="196" fill="${inkMuted}" font-family="CardSans" font-size="15" font-weight="600" letter-spacing="3.4">AI ENGINEER · SCALIO</text>
+    <text x="${textX}" y="196" fill="${inkMuted}" font-family="CardSans" font-size="15" font-weight="600" letter-spacing="3.4">AI ENGINEER · OPEN FROM JAN 2027</text>
     <text x="${textX}" y="272" fill="${ink}" font-family="CardSans" font-size="68" font-weight="600" letter-spacing="-1.4">Harsh Sinha</text>
     <text x="${textX + 2}" y="336" fill="${accent}" font-family="CardHand" font-size="44" transform="rotate(-2.2 ${textX + 2} 336)">scan once.</text>
     <path d="M${textX} 358 C ${textX + 90} 348, ${textX + 180} 368, ${textX + 260} 352" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round" opacity="0.9"/>

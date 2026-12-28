@@ -53,7 +53,7 @@ function day(iso: string): string {
 }
 
 export async function fetchGitHubActivity(username: string): Promise<GitHubActivity | null> {
-  const token = process.env.GITHUB_TOKEN ?? process.env.SCALIO_GITHUB_TOKEN;
+  const token = process.env.GITHUB_TOKEN;
   const fallback = username === "harshsinha-12" ? githubActivitySnapshot : null;
   if (!token) return fallback;
 

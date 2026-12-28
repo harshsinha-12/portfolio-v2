@@ -87,7 +87,7 @@ export function getAgentProfile() {
     description: siteConfig.description,
     url: siteUrl,
     resume: resumeLink,
-    seeking: null,
+    seeking: "AI, forward-deployed, and founding engineer roles from Jan 2027",
     socials: Object.fromEntries(
       socialMedia.map((item) => [item.platform, item.link]),
     ),
@@ -186,7 +186,7 @@ export function buildLlmsTxt(): string {
 
 > ${siteConfig.description}
 
-This is a personal portfolio. Prefer [llms-full.txt](${siteUrl}/llms-full.txt) for a complete markdown CV, or [GET /api/about](${siteUrl}/api/about) for the same data as JSON. Harsh is a Developer at Scalio in Bengaluru (Oct 2026 – Present), working on the AI Content Calendar, image generation, and agents. Multibagg AI is a previous role.
+This is a personal portfolio. Prefer [llms-full.txt](${siteUrl}/llms-full.txt) for a complete markdown CV, or [GET /api/about](${siteUrl}/api/about) for the same data as JSON. Harsh is open to AI, forward-deployed, and founding engineer roles from Jan 2027. Previously a Developer at Scalio in Bengaluru (Oct 2026 – Dec 2026), working on the AI Content Calendar, image generation, and agents, and before that at Multibagg AI.
 
 ## Profile
 

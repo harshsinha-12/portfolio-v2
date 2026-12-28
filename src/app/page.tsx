@@ -3,7 +3,7 @@ import { getAllArticles } from "@/lib/articles";
 import { fetchGitHubContributions } from "@/lib/githubContributions";
 import { fetchGitHubActivity } from "@/lib/githubActivity";
 import { fetchExternalOSSContributions } from "@/lib/externalContributions";
-import { fetchScalioPRStats } from "@/lib/scalioPullRequests";
+import { getScalioPRStats } from "@/lib/scalioPullRequests";
 import { ossContributions, siteConfig } from "@/data/portfolio";
 
 export default async function Home() {
@@ -15,8 +15,8 @@ export default async function Home() {
     initialContributions = undefined;
   }
 
-  const [scalioPRStats, externalContributions, githubActivity] = await Promise.all([
-    fetchScalioPRStats(siteConfig.githubUsername),
+  const scalioPRStats = getScalioPRStats(siteConfig.githubUsername);
+  const [externalContributions, githubActivity] = await Promise.all([
     fetchExternalOSSContributions(siteConfig.githubUsername),
     fetchGitHubActivity(siteConfig.githubUsername),
   ]);
