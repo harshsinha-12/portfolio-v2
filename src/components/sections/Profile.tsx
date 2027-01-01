@@ -6,7 +6,7 @@ import {
   githubGraphConfig,
   ossContributions,
   introBullets,
-  profileTaglineSegments,
+  profileTaglineLines,
   profileStickers,
   bookingLink,
   resumeLink,
@@ -85,17 +85,30 @@ function SocialStamps() {
   );
 }
 
-function MobileTagline() {
+const taglineLinkClassName =
+  "marker-link marker-link--on-mat whitespace-nowrap !text-[var(--color-accent-on-mat)] !decoration-[var(--color-accent-on-mat)]";
+
+function ProfileTagline({ showSoundToggle = false }: { showSoundToggle?: boolean }) {
   return (
     <>
-      <IntroSegments
-        segments={profileTaglineSegments}
-        handClassName=""
-        linkClassName="marker-link marker-link--on-mat !text-[var(--color-accent-on-mat)] !decoration-[var(--color-accent-on-mat)]"
-      />
-      <span className="ml-1.5 inline-flex align-middle">
-        <SoundToggle />
-      </span>
+      {profileTaglineLines.map((line, index) => {
+        const isLast = index === profileTaglineLines.length - 1;
+
+        return (
+          <span key={index} className="block">
+            <IntroSegments
+              segments={line}
+              handClassName=""
+              linkClassName={taglineLinkClassName}
+            />
+            {showSoundToggle && isLast ? (
+              <span className="ml-1.5 inline-flex align-middle">
+                <SoundToggle />
+              </span>
+            ) : null}
+          </span>
+        );
+      })}
     </>
   );
 }
@@ -112,15 +125,8 @@ function ProfileHeader() {
       <div className="col-start-2 row-start-1 self-center lg:self-start">
         <SocialStamps />
       </div>
-      <p className="col-start-1 row-start-2 mt-1.5 hidden items-center gap-x-1.5 font-hand leading-snug text-[var(--color-accent-on-mat)] lg:flex lg:text-lg">
-        <span>
-          <IntroSegments
-            segments={profileTaglineSegments}
-            handClassName=""
-            linkClassName="marker-link marker-link--on-mat !text-[var(--color-accent-on-mat)] !decoration-[var(--color-accent-on-mat)]"
-          />
-        </span>
-        <SoundToggle />
+      <p className="col-span-2 col-start-1 row-start-2 mt-2.5 hidden space-y-0.5 font-hand leading-relaxed text-[var(--color-accent-on-mat)] lg:block lg:text-lg">
+        <ProfileTagline showSoundToggle />
       </p>
     </div>
   );
@@ -158,7 +164,7 @@ export function ProfileSection({
     <section id="profile" aria-labelledby="profile-heading" className="relative animate-fade-up">
       <LinkPreviewImagePreloader />
       <div className="flex flex-col gap-3 sm:gap-4 lg:grid lg:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] lg:items-start lg:gap-6">
-        <div className="flex items-start gap-3 lg:contents">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-3 lg:contents">
           <div className="flex w-fit shrink-0 flex-col items-start lg:col-start-1 lg:row-start-1 lg:row-span-3 lg:z-[35]">
             <Polaroid
               rotation={-4}
@@ -177,41 +183,45 @@ export function ProfileSection({
             </Polaroid>
           </div>
 
-          <div className="min-w-0 flex-1 lg:col-start-2 lg:row-start-1">
-            <ProfileHeader />
-            <p className="mt-3 block w-full font-hand text-base leading-snug text-[var(--color-accent-on-mat)] lg:hidden">
-              <MobileTagline />
+          <div className="min-w-0 max-sm:contents lg:col-start-2 lg:row-start-1">
+            <div className="min-w-0">
+              <ProfileHeader />
+            </div>
+            <p className="col-span-2 mt-0.5 space-y-1.5 font-hand text-base leading-relaxed text-[var(--color-accent-on-mat)] sm:mt-3 lg:hidden">
+              <ProfileTagline showSoundToggle />
             </p>
-            <SpotifyLastPlayed className="mt-2.5" />
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <a
-                href={resumeLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  track("resume_clicked", { kind: "resume" });
-                  trackOutboundClick(resumeLink, { kind: "resume", label: "resume" });
-                }}
-                className="press inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--color-on-mat)]/35 bg-[var(--color-mat-deep)]/45 px-3 text-[11px] font-medium text-[var(--color-on-mat)] shadow-[1px_2px_0_var(--color-shadow)] hover:-translate-y-0.5 hover:bg-[var(--color-mat-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] sm:text-xs"
-              >
-                <FileText className="h-3.5 w-3.5 text-[var(--color-accent-on-mat)]" aria-hidden="true" />
-                Résumé
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href={bookingLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  track("booking_link_clicked", { placement: "profile" });
-                  trackOutboundClick(bookingLink, { kind: "booking", placement: "profile" });
-                }}
-                className="press group inline-flex h-8 rotate-[-1deg] items-center gap-1.5 rounded-full border border-[var(--color-accent-on-mat)] bg-[var(--color-accent-on-mat)] px-3 text-[11px] font-semibold text-[var(--color-mat-deep)] shadow-[2px_3px_0_var(--color-shadow)] hover:-translate-y-0.5 hover:rotate-0 hover:shadow-[3px_5px_0_var(--color-shadow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] sm:text-xs"
-              >
-                <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-                Book a call
-                <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
-              </a>
+            <div className="col-span-2 min-w-0">
+              <SpotifyLastPlayed className="mt-3 lg:mt-3.5" />
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <a
+                  href={resumeLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    track("resume_clicked", { kind: "resume" });
+                    trackOutboundClick(resumeLink, { kind: "resume", label: "resume" });
+                  }}
+                  className="press inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--color-on-mat)]/35 bg-[var(--color-mat-deep)]/45 px-3 text-[11px] font-medium text-[var(--color-on-mat)] shadow-[1px_2px_0_var(--color-shadow)] hover:-translate-y-0.5 hover:bg-[var(--color-mat-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] sm:text-xs"
+                >
+                  <FileText className="h-3.5 w-3.5 text-[var(--color-accent-on-mat)]" aria-hidden="true" />
+                  Résumé
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={bookingLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    track("booking_link_clicked", { placement: "profile" });
+                    trackOutboundClick(bookingLink, { kind: "booking", placement: "profile" });
+                  }}
+                  className="press group inline-flex h-8 rotate-[-1deg] items-center gap-1.5 rounded-full border border-[var(--color-accent-on-mat)] bg-[var(--color-accent-on-mat)] px-3 text-[11px] font-semibold text-[var(--color-mat-deep)] shadow-[2px_3px_0_var(--color-shadow)] hover:-translate-y-0.5 hover:rotate-0 hover:shadow-[3px_5px_0_var(--color-shadow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] sm:text-xs"
+                >
+                  <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+                  Book a call
+                  <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

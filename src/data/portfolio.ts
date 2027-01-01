@@ -4,7 +4,7 @@ export const resumeLink =
   "https://drive.google.com/file/d/1Iq1ZV_sMimkoGrNui8gR6_VP04-el2TD/view?usp=sharing";
 
 const roleAvailability = "Jan 2027";
-const targetRoles = "AI, forward-deployed & founding engineer roles";
+const targetRoles = "generalist and engineering roles";
 
 /** GitHub contribution graph — tweak months, labels, and sizing here. */
 export const githubGraphConfig = {
@@ -145,18 +145,24 @@ const multibaggSegment: IntroSegment = {
     "AI-powered stock research and market intelligence platform.",
 };
 
-export const profileTaglineSegments: IntroSegment[] = [
-  { type: "text", value: "Open to " },
-  openRolesSegment,
-  { type: "text", value: ` from ${roleAvailability} · Prev @ ` },
-  scalioSegment,
-  { type: "text", value: " & " },
-  multibaggSegment,
-  {
-    type: "text",
-    value: " · National Finalist: Wispr Flow × Scaler Hackathon (Build for Bharat) & IFF-FinTech Olympiad’24 · IIT Patna'27",
-  },
+/** Two short hero lines — event names live on the clothesline, not here. */
+export const profileTaglineLines: IntroSegment[][] = [
+  [
+    { type: "text", value: "Open to " },
+    openRolesSegment,
+  ],
+  [
+    { type: "text", value: "Prev @ " },
+    scalioSegment,
+    { type: "text", value: " & " },
+    multibaggSegment,
+    { type: "text", value: " · 2x\u00A0National\u00A0Finalist · IIT\u00A0Patna\u00A0'27" },
+  ],
 ];
+
+export const profileTaglineSegments: IntroSegment[] = profileTaglineLines.flatMap(
+  (line, index) => (index === 0 ? [...line, { type: "text", value: " · " }] : line),
+);
 
 export const siteConfig = {
   name: "Harsh Sinha",
@@ -171,7 +177,7 @@ export const siteConfig = {
     .map((segment) => (segment.type === "link" ? segment.label : segment.value))
     .join(""),
   // Update only when the public profile content changes, not on every build.
-  updatedAt: "2026-12-28",
+  updatedAt: "2027-01-01",
 };
 
 export const introBullets: IntroBullet[] = [
@@ -180,7 +186,7 @@ export const introBullets: IntroBullet[] = [
     segments: [
       { type: "text", value: "I'm open to " },
       openRolesSegment,
-      { type: "text", value: ` from ${roleAvailability}. Previously, I was a ` },
+      { type: "text", value: ". Previously, I was a " },
       { type: "hand", value: "Developer" },
       { type: "text", value: " at " },
       { ...scalioSegment, image: "/assets/scalio.webp" },
